@@ -1,0 +1,15 @@
+Screen {
+    background: ansi_default;
+    border: round #7DCFFF;
+  }
+
+Static {
+    padding: 5 1;
+  }
+
+#title {
+    background: ansi_default;
+    border: double #7DCFFF;
+    margin: -1 -1;
+    text-align: center;
+  }
