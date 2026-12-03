@@ -4,12 +4,16 @@ Screen {
   }
 
 Static {
-    padding: 5 1;
+  }
+
+Header {
+    background: ansi_default;
+    color: #73DACA;
   }
 
 #title {
     background: ansi_default;
-    border: double #7DCFFF;
+    padding: 5 1;
     margin: -1 -1;
     text-align: center;
   }
