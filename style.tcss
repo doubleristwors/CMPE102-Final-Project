@@ -3,12 +3,33 @@ Screen {
     border: round #7DCFFF;
   }
 
-Static {
-  }
+#warning {
+    display: none;
+    width: 100%;
+    height: 100%;
+    content-align: center middle;
+    text-align: center;
+}
+
+.too-small #warning {
+    display: block;
+}
+
+.too-small .buttons {
+    display: none;
+}
 
 Header {
     background: ansi_default;
     color: #73DACA;
+  }
+
+Footer {
+    background: #28344A;
+  }
+
+Footer FooterKey {
+    background: #28344A;
   }
 
 #title {
@@ -17,3 +38,21 @@ Header {
     margin: -1 -1;
     text-align: center;
   }
+
+
+.buttons {
+    width: 100%;
+    height: 50vh;
+    align: center middle;
+}
+
+.buttons Button {
+    background: ansi_default;
+    padding: 2 0 2 10;   /* top right bottom left: 20 cells in from the left */
+    border: none;
+    text-align: left;
+    content-align: left middle;
+    width: 40;
+    color: #7DCFFF;
+  }
+
