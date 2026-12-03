@@ -1,13 +1,14 @@
 from pathlib import Path
-
+import json
 from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
-from textual.containers import Container
-from textual.widgets import Button, Footer, Header, Static
+from textual.containers import Container, Center
+from textual.widgets import Button, Footer, Header, Static, DataTable
 
-
+DATA_PATH = Path(__file__).parent / "logbook.json"
 TITLE_PATH = Path(__file__).parent / "title.txt"
+ART_PATH = Path(__file__).parent / "art.txt"
 MIN_W = 100
 MIN_H = 40
 
@@ -40,48 +41,91 @@ class MenuScreen(BaseScreen):
         title_text = TITLE_PATH.read_text(encoding="utf-8")
         yield Static(f"[#E0AF68]{title_text}[/]", id="title")
 
+        # Ascii art
+        art_text = ART_PATH.read_text(encoding="utf-8")
+        with Center():
+            yield Static(f"[#73DACA]{art_text}[/]", id="art")
+
         # Main Menu
         yield Container(
-            Button("[#E0AF68 bold]1:[/] Add Contact", id="add_contact"),
-            Button("[#E0AF68 bold]2:[/] Edit Contact", id="edit_contact"),
-            Button("[#E0AF68 bold]3:[/] View Contacts", id="view_ontact"),
-            Button("[#E0AF68 bold]4:[/] Search Address Book", id="search_contact"),
+            Button("[#E0AF68 bold]1:[/] Open Table", id="table_screen"),
+            Button("[#E0AF68 bold]2:[/] Quit", id="quit"),
             classes="buttons",
         )
 
-        def on_button_pressed(self, event: Button.Pressed) -> None:
-            if event.button.id == "add_contact":
-                self.app.push_screen(AboutScreen())
-
-            elif event.button.id == "edit_contact":
-                self.app.push_screen(EditScreen())
-
-            elif event.button.id == "view_ontact":
-                self.app.push_screen(ViewScreen())
-
-            elif event.button.id == "search_contact":
-                self.app.push_screen(SerachScreen())
+    def on_button_pressed(self, event: Button.Pressed) -> None:
+        if event.button.id == "table_screen":
+            self.app.push_screen(TableScreen())
+        if event.button.id == "quit":
+            self.app.exit()
 
 
-class AboutScreen(BaseScreen):
+# Constants for DataTable
+MARGIN = 4 * 2
+PADDING = 3 * 2
+BORDER = 2
+LABEL_COL = 4
+CELL_PAD = 2 * 4
+SPARE = 2
+OVERHEAD = MARGIN + PADDING + BORDER + LABEL_COL + CELL_PAD + SPARE
+LABELS = ("First Name", "Last Name", "Address", "Contact No.")
+WEIGHTS = (0.2, 0.2, 0.4)
+
+
+class TableScreen(BaseScreen):
+    items: list = []
+
     def compose(self) -> ComposeResult:
         yield Header()
-        yield Static("About page")
-        yield Button("Back", id="back")
         yield Footer()
+        yield Static(id="warning")
+        yield Container(DataTable(), id="data_table_container")
+
+    def on_mount(self) -> None:
+        table = self.query_one(DataTable)
+        table.zebra_stripes = True
+        table.cursor_type = "row"
+        self.items = self.load_items()
+        self.build_table()
+
+    def on_resize(self, event: events.Resize) -> None:
+        self.build_table()
+
+    def load_items(self) -> list:
+        try:
+            with open(DATA_PATH) as f:
+                return json.load(f)
+        except (FileNotFoundError, json.JSONDecodeError):
+            return []
+
+    def build_table(self) -> None:
+        table = self.query_one(DataTable)
+        cursor = table.cursor_coordinate  # remember the selection
+
+        table.clear(columns=True)
+
+        usable = max(self.size.width - OVERHEAD, len(LABELS) * 10)
+        widths = [int(usable * w) for w in WEIGHTS]
+        widths.append(usable - sum(widths))  # last column absorbs rounding
+
+        for label, width in zip(LABELS, widths):
+            table.add_column(label, width=width)
+
+        for n, item in enumerate(self.items, start=1):
+            table.add_row(
+                item["fname"].title(),
+                item["lname"].title(),
+                item["address"].title(),
+                item["contactno"],
+                label=str(n),
+            )
+
+        if table.row_count:
+            table.move_cursor(
+                row=min(cursor.row, table.row_count - 1),
+                column=cursor.column,
+            )
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
-
-
-class EditScreen(BaseScreen):
-    pass
-
-
-class ViewScreen(BaseScreen):
-    pass
-
-
-class SerachScreen(BaseScreen):
-    pass

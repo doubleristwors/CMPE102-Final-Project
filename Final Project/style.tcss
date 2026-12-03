@@ -34,21 +34,27 @@ Footer FooterKey {
 
 #title {
     background: ansi_default;
-    padding: 10 0 0 0;
+    padding: 5 0 0 0;
     margin: -1 -1;
     text-align: center;
+  }
+
+#art {
+    width: auto;
+    align: center middle;
+    margin: 2 2;
   }
 
 
 .buttons {
     width: 100%;
-    height: 50vh;
+    height: 30vh;
     align: center middle;
 }
-
+ 
 .buttons Button {
     background: ansi_default;
-    padding: 1 2;
+    padding: 0 1;
     border: solid #414868;
     text-align: center;
     content-align: left middle;
@@ -60,4 +66,33 @@ Footer FooterKey {
     border: solid #7DCFFF;
     text-style: bold;
   }
+TableScreen {
+    align: center top;   
+}
+
+DataTable {
+    width: 1fr;      
+    max-width: 100%;
+    margin: 2 4;
+    overflow-x: hidden;
+    max-height: 100%
+}
+
+DataTable > .datatable--header {
+    background: #181825;
+    text-style: bold;
+  }
+
+DataTable > .datatable--even-row {
+    background: #414868;
+}
+
+DataTable > .datatable--odd-row {
+    background: #28344A;
+}
+
+#data_table_container {
+  border: round white;
+  max-height: 60%;
+}
 
