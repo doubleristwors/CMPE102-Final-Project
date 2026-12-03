@@ -34,7 +34,7 @@ Footer FooterKey {
 
 #title {
     background: ansi_default;
-    padding: 5 1;
+    padding: 10 0 0 0;
     margin: -1 -1;
     text-align: center;
   }
@@ -48,11 +48,16 @@ Footer FooterKey {
 
 .buttons Button {
     background: ansi_default;
-    padding: 2 0 2 10;   /* top right bottom left: 20 cells in from the left */
-    border: none;
-    text-align: left;
+    padding: 1 2;
+    border: solid #414868;
+    text-align: center;
     content-align: left middle;
     width: 40;
     color: #7DCFFF;
+}
+
+.buttons Button:hover, Button:focus {
+    border: solid #7DCFFF;
+    text-style: bold;
   }
 
