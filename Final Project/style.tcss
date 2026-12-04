@@ -1,7 +1,41 @@
+/* ========================================== */
+/* Palette                                    */
+/* ========================================== */
+
+$bg: ansi_default;
+$accent: #7DCFFF;         /* screen border, button text, hover/focus borders */
+$teal: #73DACA;           /* header text */
+$surface: #28344A;        /* footer, odd table rows */
+$border-muted: #414868;   /* idle borders, even table rows */
+$surface-dark: #181825;   /* table header */
+
+/* Debug borders (remove or change before submitting) */
+$debug-green: green;
+$debug-red: red;
+$debug-cyan: cyan;
+$debug-white: white;
+
+/* ========================================== */
+/* Global                                     */
+/* ========================================== */
+
 Screen {
-    background: ansi_default;
-    border: round #7DCFFF;
-  }
+    background: $bg;
+    border: round $accent;
+}
+
+Header {
+    background: $bg;
+    color: $teal;
+}
+
+Footer {
+    background: $surface;
+}
+
+Footer FooterKey {
+    background: $surface;
+}
 
 /* Minimum Window Size */
 
@@ -21,36 +55,22 @@ Screen {
     display: none;
 }
 
-Header {
-    background: ansi_default;
-    color: #73DACA;
-  }
-
-Footer {
-    background: #28344A;
-  }
-
-Footer FooterKey {
-    background: #28344A;
-  }
-
 /* ========================================== */
-/* Main Menu CSS */
+/* Main Menu CSS                              */
 /* ========================================== */
 
 #title {
-    background: ansi_default;
+    background: $bg;
     padding: 5 0 0 0;
     margin: -1 -1;
     text-align: center;
-  }
+}
 
 #art {
     width: auto;
     align: center middle;
     margin: 2 2;
-  }
-
+}
 
 MenuScreen .buttons {
     width: 100%;
@@ -59,62 +79,37 @@ MenuScreen .buttons {
 }
 
 /* ========================================== */
-/* Button CSS */
+/* Button CSS                                 */
 /* ========================================== */
 
 .buttons Button {
-    background: ansi_default;
+    background: $bg;
     padding: 0 1;
-    border: solid #414868;
+    border: solid $border-muted;
     text-align: center;
     content-align: left middle;
     width: 40;
-    color: #7DCFFF;
+    color: $accent;
 }
 
 .buttons Button:hover, Button:focus {
-    border: solid #7DCFFF;
+    border: solid $accent;
     text-style: bold;
-  }
-
-
+}
 
 /* ========================================== */
-/* Table Screen CSS */
+/* Table Screen CSS                           */
 /* ========================================== */
 
 TableScreen {
-    align: center top;   
+    align: center top;
 }
 
 TableScreen .buttons {
     width: 100%;
     height: 1fr;
     align: center middle;
-    border: solid white;
-}
-
-.actions{
-    border: solid green;
-  }
-
-.actions Label{
-    width: 100%;
-    content-align: center middle;
-  }
-
-.search {
-    border: solid red;
-    align: center middle;
-    height: auto;
-  }
-
-#search_bar {
-  width: 100%;
-  border: solid #414868;
-}
-#search_bar:hover, #search_bar:focus {
-  border: solid #7DCFFF;
+    border: solid $debug-white;
 }
 
 TableScreen .buttons Button {
@@ -122,29 +117,70 @@ TableScreen .buttons Button {
     margin: 0 3;
 }
 
+.actions {
+    border: solid $debug-green;
+}
+
+.actions Label {
+    width: 100%;
+    content-align: center middle;
+}
+
+.search {
+    border: solid $debug-red;
+    align: center middle;
+    height: auto;
+}
+
+.search_field {
+    border: solid $debug-cyan;
+    height: auto;
+}
+
+#search_input {
+    width: 80%;
+    height: 3;
+    border: solid $border-muted;
+}
+#search_input:hover, #search_input:focus {
+    border: solid $accent;
+}
+
+#search_type {
+    width: 20%;
+    height: 3;
+}
+
+#search_type > SelectCurrent {
+    border: solid $border-muted;
+}
+
+#search_type > SelectCurrent:hover, SelectCurrent:focus, {
+    border: solid $accent;
+}
+
 DataTable {
-    width: 1fr;      
+    width: 1fr;
     max-width: 100%;
     margin: 2 4;
     overflow-x: hidden;
-    max-height: 100%
+    max-height: 100%;
 }
 
 DataTable > .datatable--header {
-    background: #181825;
+    background: $surface-dark;
     text-style: bold;
-  }
+}
 
 DataTable > .datatable--even-row {
-    background: #414868;
+    background: $border-muted;
 }
 
 DataTable > .datatable--odd-row {
-    background: #28344A;
+    background: $surface;
 }
 
 #data_table_container {
-  border: round white;
-  max-height: 60%;
+    border: round $debug-white;
+    max-height: 60%;
 }
-
