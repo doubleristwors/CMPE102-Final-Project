@@ -1,10 +1,10 @@
 from pathlib import Path
-import json
+from address_book import AddressBook
 from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
-from textual.containers import Container, Center
-from textual.widgets import Button, Footer, Header, Static, DataTable
+from textual.containers import Container, Center, Horizontal
+from textual.widgets import Button, Footer, Header, Static, Input, Label, DataTable
 
 DATA_PATH = Path(__file__).parent / "logbook.json"
 TITLE_PATH = Path(__file__).parent / "title.txt"
@@ -14,6 +14,10 @@ MIN_H = 40
 
 
 class BaseScreen(Screen):
+    @property
+    def book(self) -> AddressBook:
+        return self.app.book  # type: ignore
+
     def on_resize(self, event: events.Resize) -> None:
         w, h = event.size
         too_small = w < MIN_W or h < MIN_H
@@ -40,7 +44,7 @@ class MenuScreen(BaseScreen):
         # Title Ascii
         title_text = TITLE_PATH.read_text(encoding="utf-8")
         yield Static(f"[#E0AF68]{title_text}[/]", id="title")
-
+        # type: ignore
         # Ascii art
         art_text = ART_PATH.read_text(encoding="utf-8")
         with Center():
@@ -80,23 +84,29 @@ class TableScreen(BaseScreen):
         yield Footer()
         yield Static(id="warning")
         yield Container(DataTable(), id="data_table_container")
+        yield Container(
+            Container(
+                Label("Search for User?"),
+                Input(placeholder="test placeholder", id="search_bar"),
+                classes="search",
+            ),
+            Horizontal(
+                Button("[#E0AF68 bold]1:[/] Open Table", id="table_screen"),
+                Button("[#E0AF68 bold]2:[/] Quit", id="quit"),
+                classes="buttons",
+            ),
+            classes="actions",
+        )
 
     def on_mount(self) -> None:
         table = self.query_one(DataTable)
         table.zebra_stripes = True
         table.cursor_type = "row"
-        self.items = self.load_items()
-        self.build_table()
+        self.items = self.book.items  # type: ignore
+        self.call_after_refresh(self.build_table)
 
     def on_resize(self, event: events.Resize) -> None:
         self.build_table()
-
-    def load_items(self) -> list:
-        try:
-            with open(DATA_PATH) as f:
-                return json.load(f)
-        except (FileNotFoundError, json.JSONDecodeError):
-            return []
 
     def build_table(self) -> None:
         table = self.query_one(DataTable)
