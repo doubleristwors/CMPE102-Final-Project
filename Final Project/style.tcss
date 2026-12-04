@@ -3,6 +3,8 @@ Screen {
     border: round #7DCFFF;
   }
 
+/* Minimum Window Size */
+
 #warning {
     display: none;
     width: 100%;
@@ -32,6 +34,10 @@ Footer FooterKey {
     background: #28344A;
   }
 
+/* ========================================== */
+/* Main Menu CSS */
+/* ========================================== */
+
 #title {
     background: ansi_default;
     padding: 5 0 0 0;
@@ -46,12 +52,16 @@ Footer FooterKey {
   }
 
 
-.buttons {
+MenuScreen .buttons {
     width: 100%;
     height: 30vh;
     align: center middle;
 }
- 
+
+/* ========================================== */
+/* Button CSS */
+/* ========================================== */
+
 .buttons Button {
     background: ansi_default;
     padding: 0 1;
@@ -66,8 +76,50 @@ Footer FooterKey {
     border: solid #7DCFFF;
     text-style: bold;
   }
+
+
+
+/* ========================================== */
+/* Table Screen CSS */
+/* ========================================== */
+
 TableScreen {
     align: center top;   
+}
+
+TableScreen .buttons {
+    width: 100%;
+    height: 1fr;
+    align: center middle;
+    border: solid white;
+}
+
+.actions{
+    border: solid green;
+  }
+
+.actions Label{
+    width: 100%;
+    content-align: center middle;
+  }
+
+.search {
+    border: solid red;
+    align: center middle;
+    height: auto;
+  }
+
+#search_bar {
+  width: 100%;
+  border: solid #414868;
+}
+#search_bar:hover, #search_bar:focus {
+  border: solid #7DCFFF;
+}
+
+TableScreen .buttons Button {
+    width: 1fr;
+    margin: 0 3;
 }
 
 DataTable {
