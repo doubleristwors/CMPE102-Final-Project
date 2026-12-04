@@ -4,7 +4,16 @@ from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
 from textual.containers import Container, Center, Horizontal
-from textual.widgets import Button, Footer, Header, Static, Input, Label, DataTable
+from textual.widgets import (
+    Button,
+    Footer,
+    Header,
+    Static,
+    Input,
+    Label,
+    Select,
+    DataTable,
+)
 
 DATA_PATH = Path(__file__).parent / "logbook.json"
 TITLE_PATH = Path(__file__).parent / "title.txt"
@@ -74,6 +83,12 @@ SPARE = 2
 OVERHEAD = MARGIN + PADDING + BORDER + LABEL_COL + CELL_PAD + SPARE
 LABELS = ("First Name", "Last Name", "Address", "Contact No.")
 WEIGHTS = (0.2, 0.2, 0.4)
+SEARCH_OPTIONS = [
+    ("First Name", "fname"),
+    ("Last Name", "lname"),
+    ("Address", "address"),
+    ("Contact No.", "contactno"),
+]
 
 
 class TableScreen(BaseScreen):
@@ -87,7 +102,16 @@ class TableScreen(BaseScreen):
         yield Container(
             Container(
                 Label("Search for User?"),
-                Input(placeholder="test placeholder", id="search_bar"),
+                Horizontal(
+                    Input(placeholder="test placeholder", id="search_input"),
+                    Select(
+                        SEARCH_OPTIONS,
+                        prompt="Search Option",
+                        allow_blank=False,
+                        id="search_type",
+                    ),
+                    classes="search_field",
+                ),
                 classes="search",
             ),
             Horizontal(
