@@ -1,5 +1,5 @@
 from pathlib import Path
-from address_book import AddressBook
+from address_book_logic import Actions
 from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
@@ -24,7 +24,7 @@ MIN_H = 40
 
 class BaseScreen(Screen):
     @property
-    def book(self) -> AddressBook:
+    def book(self) -> Actions:
         return self.app.book  # type: ignore
 
     def on_resize(self, event: events.Resize) -> None:
@@ -115,8 +115,10 @@ class TableScreen(BaseScreen):
                 classes="search",
             ),
             Horizontal(
-                Button("[#E0AF68 bold]1:[/] Open Table", id="table_screen"),
-                Button("[#E0AF68 bold]2:[/] Quit", id="quit"),
+                Button("[#E0AF68 bold]1:[/] Add User", id="add_user"),
+                Button("[#E0AF68 bold]2:[/] Edit User", id="edit_user"),
+                Button("[#E0AF68 bold]3:[/] Delete User", id="delete_user"),
+                Button("[#E0AF68 bold]4:[/] Back", id="back"),
                 classes="buttons",
             ),
             classes="actions",
@@ -128,6 +130,7 @@ class TableScreen(BaseScreen):
         table.cursor_type = "row"
         self.items = self.book.items  # type: ignore
         self.call_after_refresh(self.build_table)
+        self.log(self.query_one("#search_type").tree)
 
     def on_resize(self, event: events.Resize) -> None:
         self.build_table()
