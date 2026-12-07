@@ -14,3 +14,12 @@ class Actions:
                 self.items = json.load(f)
         except (FileNotFoundError, json.JSONDecodeError):
             self.items = []
+
+    def save(self):
+        with open(self.path, "w") as f:
+            json.dump(self.items, f, indent=4)
+
+    def add(self, fname, lname, address, contactno):
+        self.items.append(
+            {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
+        )
