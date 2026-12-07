@@ -1,7 +1,7 @@
 from textual.app import App
 from screens import MenuScreen, DATA_PATH
 from textual.binding import Binding
-from address_book import AddressBook
+from address_book_logic import Actions
 
 
 class MainApp(App):
@@ -10,7 +10,7 @@ class MainApp(App):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.book = AddressBook(DATA_PATH)
+        self.book = Actions(DATA_PATH)
 
     def on_mount(self) -> None:
         self.push_screen(MenuScreen())
