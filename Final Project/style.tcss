@@ -1,8 +1,4 @@
-/* Debug borders (remove or change before submitting) */
-$debug-green: ansi_green;
-$debug-red: ansi_red;
-$debug-cyan: ansi_cyan;
-$debug-white: ansi_white;
+
 
 /* ========================================== */
 /* Global                                     */
@@ -104,9 +100,9 @@ DataTable {
     max-width: 100%;
     margin: 0 3;
     overflow-x: hidden;
-    max-height: 100%;
+    height: 100%;
     scrollbar-background: ansi_default;
-    scrollbar-color: ansi_yellow;
+    scrollbar-color: ansi_cyan;
     border: round ansi_bright_black;
 }
 
@@ -115,18 +111,12 @@ DataTable > .datatable--header {
     color: ansi_cyan;
     text-style: bold;
 }
+
 DataTable > .datatable--cursor {
-    background: ansi_bright_black;
-    color: ansi_white;
+    background: ansi_yellow;
+    color: ansi_black;
 }
-DataTable > .datatable--fixed-cursor {
-    background: ansi_bright_black;
-    color: ansi_yellow;
-}
-DataTable > .datatable--fixed {
-    background: ansi_default;
-    color: ansi_bright_black;
-}
+
 DataTable > .datatable--even-row {
     background: ansi_bright_black;
 }
@@ -136,7 +126,8 @@ DataTable > .datatable--odd-row {
 }
 
 #data_table_container {
-    max-height: 60%;
+    align: center middle;
+    height: 60%;
     width: 100%;
 }
 
@@ -175,16 +166,15 @@ DataTable > .datatable--odd-row {
 
 }
 
-
 .search_field {
     height: auto;
 }
-
 #search_input {
     width: 1fr;
     height: 3;
     border: round ansi_bright_black;
 }
+
 #search_input:hover, #search_input:focus {
     border: round ansi_cyan;
 }
@@ -193,16 +183,19 @@ DataTable > .datatable--odd-row {
     width: 15%;
     min-width: 22;
     height: 3;
+
 }
 
 #search_type > SelectCurrent {
     border: round ansi_bright_black;
     width: 100%;
 }
+
 #search_type:focus > SelectCurrent {
     border: round ansi_cyan;
 
 }
+
 #search_type > SelectCurrent:hover {
     border: round ansi_cyan;
 }
@@ -211,3 +204,4 @@ DataTable > .datatable--odd-row {
     text-wrap: nowrap;
     text-overflow: ellipsis;
 }
+
