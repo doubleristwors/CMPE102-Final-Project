@@ -52,17 +52,17 @@ class MenuScreen(BaseScreen):
 
         # Title Ascii
         title_text = TITLE_PATH.read_text(encoding="utf-8")
-        yield Static(f"[#E0AF68]{title_text}[/]", id="title")
+        yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
         # type: ignore
         # Ascii art
         art_text = ART_PATH.read_text(encoding="utf-8")
         with Center():
-            yield Static(f"[#73DACA]{art_text}[/]", id="art")
+            yield Static(f"[ansi_green]{art_text}[/]", id="art")
 
         # Main Menu
         yield Container(
-            Button("[#E0AF68 bold]1:[/] Open Table", id="table_screen"),
-            Button("[#E0AF68 bold]2:[/] Quit", id="quit"),
+            Button("[ansi_yellow bold]1:[/] Open Table", id="table_screen"),
+            Button("[ansi_yellow bold]2:[/] Quit", id="quit"),
             classes="buttons",
         )
 
