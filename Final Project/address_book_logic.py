@@ -2,7 +2,7 @@ import json
 
 
 # Logic for Address Book, (adding, deleting, editing, searching)
-class AddressBook:
+class Actions:
     def __init__(self, path):
         self.path = path
         self.items = []
