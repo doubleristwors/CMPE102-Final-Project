@@ -1,6 +1,6 @@
 import json
 
-
+MAX_CONTACTS = 100
 # Logic for Address Book, (adding, deleting, editing, searching)
 class Actions:
     def __init__(self, path):
@@ -20,6 +20,9 @@ class Actions:
             json.dump(self.items, f, indent=4)
 
     def add(self, fname, lname, address, contactno):
+        if len(self.items) >= MAX_CONTACTS:
+            raise Exception("Maximum number of contacts reached.")
         self.items.append(
             {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
         )
+
