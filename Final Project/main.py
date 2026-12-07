@@ -4,12 +4,12 @@ from textual.binding import Binding
 from address_book_logic import Actions
 
 
-class MainApp(App):
+class AddressBook(App):
     CSS_PATH = "style.tcss"
     BINDINGS = [Binding(key="q", action="quit", description="Quit the app")]
 
     def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+        super().__init__(ansi_color=True, **kwargs)
         self.book = Actions(DATA_PATH)
 
     def on_mount(self) -> None:
@@ -18,6 +18,7 @@ class MainApp(App):
         self.sub_title = "A CMPE 102 Final Project"
 
 
+
 if __name__ == "__main__":
-    app = MainApp(ansi_color=True)
+    app = AddressBook()
     app.run()
