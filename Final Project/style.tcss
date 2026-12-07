@@ -1,40 +1,29 @@
-/* ========================================== */
-/* Palette                                    */
-/* ========================================== */
-
-$bg: ansi_default;
-$accent: #7DCFFF;         /* screen border, button text, hover/focus borders */
-$teal: #73DACA;           /* header text */
-$surface: #28344A;        /* footer, odd table rows */
-$border-muted: #414868;   /* idle borders, even table rows */
-$surface-dark: #181825;   /* table header */
-
 /* Debug borders (remove or change before submitting) */
-$debug-green: green;
-$debug-red: red;
-$debug-cyan: cyan;
-$debug-white: white;
+$debug-green: ansi_green;
+$debug-red: ansi_red;
+$debug-cyan: ansi_cyan;
+$debug-white: ansi_white;
 
 /* ========================================== */
 /* Global                                     */
 /* ========================================== */
 
 Screen {
-    background: $bg;
-    border: round $accent;
+    background: ansi_default;
+    border: round ansi_cyan;
 }
 
 Header {
-    background: $bg;
-    color: $teal;
+    background: ansi_default;
+    color: ansi_green;
 }
 
 Footer {
-    background: $surface;
+    background: ansi_black;
 }
 
 Footer FooterKey {
-    background: $surface;
+    background: ansi_black;
 }
 
 /* Minimum Window Size */
@@ -60,7 +49,7 @@ Footer FooterKey {
 /* ========================================== */
 
 #title {
-    background: $bg;
+    background: ansi_default;
     padding: 5 0 0 0;
     margin: -1 -1;
     text-align: center;
@@ -83,18 +72,18 @@ MenuScreen .buttons {
 /* ========================================== */
 
 .buttons Button {
-    background: $bg;
+    background: ansi_default;
     padding: 0 1;
-    border: round $border-muted;
+    border: round ansi_bright_black;
     text-align: center;
     content-align: left middle;
     width: 40;
-    color: $accent;
+    color: ansi_cyan;
     text-wrap: nowrap;
 }
 
 .buttons Button:hover, Button:focus {
-    border: round $accent;
+    border: round ansi_cyan;
     text-style: bold;
 }
 
@@ -109,24 +98,41 @@ TableScreen {
 
 /* Table Screen -> DataTable CSS */
 DataTable {
+    background: ansi_default;
+    color: ansi_default;
     width: 1fr;
     max-width: 100%;
-    margin: 2 4;
+    margin: 2 3;
     overflow-x: hidden;
     max-height: 100%;
+    scrollbar-background: ansi_default;
+    scrollbar-color: ansi_yellow;
+    border: round ansi_bright_black;
 }
 
 DataTable > .datatable--header {
-    background: $surface-dark;
+    background: ansi_default;
+    color: ansi_cyan;
     text-style: bold;
 }
-
+DataTable > .datatable--cursor {
+    background: ansi_bright_black;
+    color: ansi_white;
+}
+DataTable > .datatable--fixed-cursor {
+    background: ansi_bright_black;
+    color: ansi_yellow;
+}
+DataTable > .datatable--fixed {
+    background: ansi_default;
+    color: ansi_bright_black;
+}
 DataTable > .datatable--even-row {
-    background: $border-muted;
+    background: ansi_bright_black;
 }
 
 DataTable > .datatable--odd-row {
-    background: $surface;
+    background: ansi_black;
 }
 
 #data_table_container {
@@ -136,7 +142,7 @@ DataTable > .datatable--odd-row {
 
 /* Table Screen -> Actions CSS */
 .actions {
-    border: round $teal;
+    border: round ansi_bright_black;
     margin: 0 3;
     height: 40%;
     align: center middle;
@@ -177,10 +183,10 @@ DataTable > .datatable--odd-row {
 #search_input {
     width: 1fr;
     height: 3;
-    border: round $border-muted;
+    border: round ansi_bright_black;
 }
 #search_input:hover, #search_input:focus {
-    border: round $accent;
+    border: round ansi_cyan;
 }
 
 #search_type {
@@ -190,15 +196,15 @@ DataTable > .datatable--odd-row {
 }
 
 #search_type > SelectCurrent {
-    border: round $border-muted;
+    border: round ansi_bright_black;
     width: 100%;
 }
 #search_type:focus > SelectCurrent {
-    border: round $accent;
+    border: round ansi_cyan;
 
 }
 #search_type > SelectCurrent:hover {
-    border: round $accent;
+    border: round ansi_cyan;
 }
 
 #search_type > SelectCurrent #label {
