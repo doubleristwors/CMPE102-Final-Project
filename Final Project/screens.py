@@ -128,7 +128,6 @@ class TableScreen(BaseScreen):
         table = self.query_one(DataTable)
         table.zebra_stripes = True
         table.cursor_type = "row"
-        self.items = self.book.items  # type: ignore
         self.call_after_refresh(self.build_table)
         self.log(self.query_one("#search_type").tree)
 
@@ -148,7 +147,7 @@ class TableScreen(BaseScreen):
         for label, width in zip(LABELS, widths):
             table.add_column(label, width=width)
 
-        for n, item in enumerate(self.items, start=1):
+        for n, item in enumerate(self.book.items, start=1):
             table.add_row(
                 item["fname"].title(),
                 item["lname"].title(),
@@ -164,5 +163,9 @@ class TableScreen(BaseScreen):
             )
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
+        if event.button.id == "add_user":
+            self.book.add("TestFirst", "TestLast", "TestAddres", "TestContact")
+            self.build_table()
+            self.book.save()
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
