@@ -206,17 +206,23 @@ class TableScreen(BaseScreen):
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
             self.query_one(ContentSwitcher).current = "add_menu"
-            # self.book.add("TestFirst", "TestLast", "TestAddres", "TestContact")
-            # self.build_table()
-            # self.book.save()
 
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
 
         if event.button.id == "add_submit":
-            ok, errormsg = self.book.name_validate(
-                self.query_one("#fname", QuietInput).value, "First Name", 2, 30
-            )
+            fname = self.query_one("#fname", QuietInput).value
+            lname = self.query_one("#lname", QuietInput).value
+            address = self.query_one("#address", QuietInput).value
+            contactno = self.query_one("#contactno", QuietInput).value
+            ok, msg = self.book.user_validate(fname, lname, address, contactno)
             if not ok:
-                self.notify(errormsg, severity="error")
-                return
+                self.notify(msg, severity="error")
+            if ok:
+                self.book.add(fname, lname, address, contactno)
+                self.book.save()
+                self.build_table()
+                for field_id in ("fname", "lname", "address", "contactno"):
+                    self.query_one(f"#{field_id}", QuietInput).value = ""
+                self.query_one(ContentSwitcher).current = "actions"
+                self.notify("User Added Succesfully!")
