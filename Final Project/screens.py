@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
-from textual.containers import Container, Center, Horizontal
+from textual.containers import Container, Center, Horizontal, Vertical
 from textual.widgets import (
     Button,
     Footer,
@@ -46,6 +46,13 @@ class BaseScreen(Screen):
                 f"Needed for current config:\n"
                 f"Width = {MIN_W} Height = {MIN_H}"
             )
+
+
+class QuietInput(Input):
+    """Prevents the User from pressing Enter to submit in an input box"""
+
+    async def action_submit(self) -> None:
+        pass
 
 
 class MenuScreen(BaseScreen):
@@ -138,8 +145,11 @@ class TableScreen(BaseScreen):
         yield Header()
         yield Footer()
         yield Static(id="warning")
+        # Table
         yield Container(DataTable(), id="data_table_container")
+        # Menu Content
         with ContentSwitcher(initial="actions"):
+            # Main Menu, all actions and search bar
             with Container(id="actions", classes="menu"):
                 with Container(id="search_bar"):
                     yield Label("Search for User?")
@@ -158,14 +168,21 @@ class TableScreen(BaseScreen):
                         "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
                     )
                     yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+            # Add Menu, for creating new users in the table
             with Container(id="add_menu", classes="menu"):
-                with Horizontal(classes="buttons"):
-                    yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
-                    yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
-                    yield Button(
-                        "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
-                    )
-                    yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+                with Horizontal():
+                    with Vertical():
+                        yield Label("First Name:")
+                        yield QuietInput(placeholder="Ex. John", id="fname")
+                    with Vertical():
+                        yield Label("First Name:")
+                        yield QuietInput(placeholder="Ex. John", id="fname")
+                    with Vertical():
+                        yield Label("First Name:")
+                        yield QuietInput(placeholder="Ex. John", id="fname")
+                    with Vertical():
+                        yield Label("First Name:")
+                        yield QuietInput(placeholder="Ex. John", id="fname")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
