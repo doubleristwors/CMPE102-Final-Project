@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from address_book_logic import Actions
+    from .address_book_logic import Actions
     from main import AddressBook
 from textual import events
 from textual.screen import Screen
@@ -20,16 +20,17 @@ from textual.widgets import (
     ContentSwitcher,
 )
 
-DATA_PATH = Path(__file__).parent / "logbook.json"
-TITLE_PATH = Path(__file__).parent / "ascii/title.txt"
-ART_PATH = Path(__file__).parent / "ascii/art.txt"
+ROOT = Path(__file__).parent.parent
+DATA_PATH = ROOT / "data" / "logbook.json"
+TITLE_PATH = ROOT / "ascii/title.txt"
+ART_PATH = ROOT / "ascii/art.txt"
 MIN_W = 100
 MIN_H = 40
 
 
 class BaseScreen(Screen):
     @property
-    def book(self) -> Actions:
+    def book(self) -> "Actions":
         return cast("AddressBook", self.app).book
 
     def on_resize(self, event: events.Resize) -> None:
@@ -98,8 +99,8 @@ SEARCH_OPTIONS = [
     ("Address", "address"),
     ("Contact No.", "contactno"),
 ]
-ACTIONS_PATH = Path(__file__).parent / "ascii/actions.txt"
-ADDUSER_PATH = Path(__file__).parent / "ascii/adduser.txt"
+ACTIONS_PATH = ROOT / "ascii/actions.txt"
+ADDUSER_PATH = ROOT / "ascii/adduser.txt"
 
 
 class TableScreen(BaseScreen):
