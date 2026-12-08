@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from .address_book_logic import Actions
+    from .logic import Actions
     from main import AddressBook
 from textual import events
 from textual.screen import Screen

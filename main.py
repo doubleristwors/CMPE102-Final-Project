@@ -1,7 +1,7 @@
 from textual.app import App
 from app.screens import MenuScreen, DATA_PATH
 from textual.binding import Binding
-from app.address_book_logic import Actions
+from app.logic import Actions
 
 
 class AddressBook(App):
