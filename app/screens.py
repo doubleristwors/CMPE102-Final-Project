@@ -4,7 +4,7 @@ from typing import cast, TYPE_CHECKING
 if TYPE_CHECKING:
     from .logic import Actions
     from main import AddressBook
-from textual import events
+from textual import events, on
 from textual.screen import Screen
 from textual.app import ComposeResult
 from textual.containers import Container, Center, Horizontal, Vertical
@@ -208,6 +208,7 @@ class TableScreen(BaseScreen):
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
+            # Edit Menu, for editing users in the table
             with Container(id="edit_menu", classes="menu buttons submenu"):
                 # Title Ascii
                 title_text = EDITUSER_PATH.read_text(encoding="utf-8")
@@ -224,7 +225,7 @@ class TableScreen(BaseScreen):
                                 ],
                                 prompt="Search Option",
                                 allow_blank=False,
-                                id="index_value",
+                                id="index",
                             )
                         with Vertical():
                             yield Label("First Name:")
@@ -246,6 +247,21 @@ class TableScreen(BaseScreen):
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="edit_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
+    @on(Select.Changed, "#index")
+    def fill_inputs(self, event: Select.Changed) -> None:
+        if not isinstance(event.value, str):
+            return
+        chosen = int(event.value) - 1
+        person = self.book.items[chosen]
+
+        self.query_one("#edit_fname", QuietInput).value = person["fname"].title()
+        self.query_one("#edit_lname", QuietInput).value = person["lname"].title()
+        self.query_one("#edit_address", QuietInput).value = person["address"].title()
+        self.query_one("#edit_contactno", QuietInput).value = person[
+            "contactno"
+        ].title()
+
+    # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
             ok, msg = self.book.list_validate()
@@ -254,6 +270,7 @@ class TableScreen(BaseScreen):
                 return
             self.query_one(ContentSwitcher).current = "add_menu"
 
+        # Menu buttons logic, Add, Edit, Delete, Back
         if event.button.id == "edit_user":
             self.query_one(ContentSwitcher).current = "edit_menu"
 
@@ -263,6 +280,7 @@ class TableScreen(BaseScreen):
         if event.button.id == "back":
             self.app.pop_screen()
 
+        # Sub Menu submission Logic
         if event.button.id == "add_submit":
             fname = self.query_one("#add_fname", QuietInput).value
             lname = self.query_one("#add_lname", QuietInput).value
@@ -277,18 +295,19 @@ class TableScreen(BaseScreen):
             self.book.add(fname, lname, address, contactno)
             self.book.save()
             self.build_table()
-            for field_id in ("fname", "lname", "address", "contactno"):
+            for field_id in ("add_fname", "add_lname", "add_address", "add_contactno"):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
             self.notify("User Added Succesfully!")
 
         if event.button.id == "edit_submit":
-            index = self.query_one("#index", QuietInput).value
+            index = self.query_one("#index", Select).value
             fname = self.query_one("#edit_fname", QuietInput).value
             lname = self.query_one("#edit_lname", QuietInput).value
             address = self.query_one("#edit_address", QuietInput).value
-            contactno = self.query_one("#contactno", QuietInput).value
-
+            contactno = self.query_one("#edit_contactno", QuietInput).value
+            if not isinstance(index, str):
+                return
             ok, msg = self.book.edit_validate(index, fname, lname, address, contactno)
             if not ok:
                 self.notify(msg, title="ERROR", severity="error")
@@ -297,7 +316,12 @@ class TableScreen(BaseScreen):
             self.book.edit(int(index) - 1, fname, lname, address, contactno)
             self.book.save()
             self.build_table()
-            for field_id in ("fname", "lname", "address", "contactno"):
+            for field_id in (
+                "edit_fname",
+                "edit_lname",
+                "edit_address",
+                "edit_contactno",
+            ):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
             self.notify("User Edited Succesfully!")
