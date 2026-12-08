@@ -233,7 +233,7 @@ class TableScreen(BaseScreen):
                                     for i in range(1, len(self.book.items) + 1)
                                 ],
                                 prompt="Index",
-                                allow_blank=False,
+                                allow_blank=True,
                                 disabled=not self.book.items,
                                 id="index",
                             )
