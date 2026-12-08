@@ -22,8 +22,6 @@ class Actions:
             json.dump(self.items, f, indent=4)
 
     def add(self, fname, lname, address, contactno):
-        if len(self.items) >= MAX_CONTACTS:
-            raise Exception("Maximum number of contacts reached.")
         self.items.append(
             {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
         )
@@ -89,4 +87,9 @@ class Actions:
         ok, errormsg = self.contact_validate(contactno, "Contact Number", 11)
         if not ok:
             return False, errormsg
+        return True, ""
+
+    def list_validate(self):
+        if len(self.items) >= 100:
+            return False, "List is at Maximum Capacity (100 Users)"
         return True, ""
