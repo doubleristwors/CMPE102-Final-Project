@@ -154,6 +154,12 @@ class TableScreen(BaseScreen):
                 yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
                 yield Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user")
                 yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+        with Container(id="add_menu", classes="menu"):
+            with Horizontal(classes="buttons"):
+                yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
+                yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
+                yield Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user")
+                yield Button("[ansi_yellow bold]4:[/] Back", id="back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
