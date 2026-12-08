@@ -148,6 +148,15 @@ class TableScreen(BaseScreen):
                 column=cursor.column,
             )
 
+    def refresh_views(self) -> None:
+        self.build_table()
+        selector = self.query_one("#index", Select)
+        selector.set_options(
+            [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)]
+        )
+        selector.value = Select.NULL
+        selector.disabled = not self.book.items
+
     def on_resize(self, event: events.Resize) -> None:
         self.build_table()
 
@@ -172,7 +181,7 @@ class TableScreen(BaseScreen):
                         yield Select(
                             SEARCH_OPTIONS,
                             prompt="Search Option",
-                            allow_blank=False,
+                            allow_blank=True,
                             id="search_type",
                         )
                 with Horizontal(classes="buttons"):
@@ -223,8 +232,9 @@ class TableScreen(BaseScreen):
                                     (str(i), str(i))
                                     for i in range(1, len(self.book.items) + 1)
                                 ],
-                                prompt="Search Option",
+                                prompt="Index",
                                 allow_blank=False,
+                                disabled=not self.book.items,
                                 id="index",
                             )
                         with Vertical():
@@ -272,6 +282,9 @@ class TableScreen(BaseScreen):
 
         # Menu buttons logic, Add, Edit, Delete, Back
         if event.button.id == "edit_user":
+            if not self.book.items:
+                self.notify("No users to edit. Add a user first.")
+                return
             self.query_one(ContentSwitcher).current = "edit_menu"
 
         if event.button.id == "sub_back":
@@ -294,7 +307,7 @@ class TableScreen(BaseScreen):
 
             self.book.add(fname, lname, address, contactno)
             self.book.save()
-            self.build_table()
+            self.refresh_views()
             for field_id in ("add_fname", "add_lname", "add_address", "add_contactno"):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
@@ -315,7 +328,7 @@ class TableScreen(BaseScreen):
 
             self.book.edit(int(index) - 1, fname, lname, address, contactno)
             self.book.save()
-            self.build_table()
+            self.refresh_views()
             for field_id in (
                 "edit_fname",
                 "edit_lname",
