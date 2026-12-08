@@ -17,6 +17,7 @@ from textual.widgets import (
     Label,
     Select,
     DataTable,
+    ContentSwitcher,
 )
 
 DATA_PATH = Path(__file__).parent / "logbook.json"
@@ -138,33 +139,39 @@ class TableScreen(BaseScreen):
         yield Footer()
         yield Static(id="warning")
         yield Container(DataTable(), id="data_table_container")
-        with Container(id="actions", classes="menu"):
-            with Container(id="search_bar"):
-                yield Label("Search for User?")
-                with Horizontal(classes="search_field"):
-                    yield Input(placeholder="test placeholder", id="search_input")
-                    yield Select(
-                        SEARCH_OPTIONS,
-                        prompt="Search Option",
-                        allow_blank=False,
-                        id="search_type",
+        with ContentSwitcher(initial="actions"):
+            with Container(id="actions", classes="menu"):
+                with Container(id="search_bar"):
+                    yield Label("Search for User?")
+                    with Horizontal(classes="search_field"):
+                        yield Input(placeholder="test placeholder", id="search_input")
+                        yield Select(
+                            SEARCH_OPTIONS,
+                            prompt="Search Option",
+                            allow_blank=False,
+                            id="search_type",
+                        )
+                with Horizontal(classes="buttons"):
+                    yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
+                    yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
+                    yield Button(
+                        "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
                     )
-            with Horizontal(classes="buttons"):
-                yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
-                yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
-                yield Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user")
-                yield Button("[ansi_yellow bold]4:[/] Back", id="back")
-        with Container(id="add_menu", classes="menu"):
-            with Horizontal(classes="buttons"):
-                yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
-                yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
-                yield Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user")
-                yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+                    yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+            with Container(id="add_menu", classes="menu"):
+                with Horizontal(classes="buttons"):
+                    yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
+                    yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
+                    yield Button(
+                        "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
+                    )
+                    yield Button("[ansi_yellow bold]4:[/] Back", id="back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
-            self.book.add("TestFirst", "TestLast", "TestAddres", "TestContact")
-            self.build_table()
-            self.book.save()
+            self.query_one(ContentSwitcher).current = "add_menu"
+            # self.book.add("TestFirst", "TestLast", "TestAddres", "TestContact")
+            # self.build_table()
+            # self.book.save()
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
