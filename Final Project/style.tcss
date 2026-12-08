@@ -141,7 +141,7 @@ DataTable > .datatable--odd-row {
 
 #data_table_container {
   align: center middle;
-  height: 60%;
+  height: 45%;
   width: 100%;
 }
 
