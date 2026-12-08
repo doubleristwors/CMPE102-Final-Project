@@ -102,6 +102,8 @@ SEARCH_OPTIONS = [
 ACTIONS_PATH = ROOT / "ascii/actions.txt"
 ADDUSER_PATH = ROOT / "ascii/adduser.txt"
 
+def button_label(index: int, name: str) -> Button:
+    return Button(f"[ansi_yellow bold]{index}:[/] {name.title()}", id="_".join(name.split(" ")))
 
 class TableScreen(BaseScreen):
     items: list = []
@@ -150,6 +152,7 @@ class TableScreen(BaseScreen):
         yield Static(id="warning")
         # Table
         yield Container(DataTable(), id="data_table_container")
+        
         # Menu Content
         with ContentSwitcher(initial="actions"):
             # Main Menu, all actions and search bar
@@ -168,12 +171,10 @@ class TableScreen(BaseScreen):
                             id="search_type",
                         )
                 with Horizontal(classes="buttons"):
-                    yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
-                    yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
-                    yield Button(
-                        "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
-                    )
-                    yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+                    yield button_label(1, "add user")
+                    yield button_label(2, "edit user")
+                    yield button_label(3, "delete user")
+                    yield button_label(4, "back")
 
             # Add Menu, for creating new users in the table
             with Container(id="add_menu", classes="menu buttons"):
@@ -181,9 +182,7 @@ class TableScreen(BaseScreen):
                 title_text = ADDUSER_PATH.read_text(encoding="utf-8")
                 yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
                 with Center():
-                    with Horizontal(
-                        classes="add_user_inputs",
-                    ):
+                    with Horizontal(classes="add_user_inputs"):
                         with Vertical():
                             yield Label("First Name:")
                             yield QuietInput(placeholder="Ex. John", id="fname")
@@ -192,16 +191,38 @@ class TableScreen(BaseScreen):
                             yield QuietInput(placeholder="Ex. Doe", id="lname")
                         with Vertical():
                             yield Label("Address:")
-                            yield QuietInput(
-                                placeholder="Ex. 123 Maple St.", id="address"
-                            )
+                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="address")
                         with Vertical():
                             yield Label("Contact No.:")
-                            yield QuietInput(
-                                placeholder="Ex. 09758767328", id="contactno"
-                            )
+                            yield QuietInput(placeholder="Ex. 09758767328", id="contactno")
                 with Center():
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
+                    yield Button("[ansi_yellow bold]2:[/] Back", id="back")
+
+            with Container(id="edit_menu", classes="menu buttons"):
+                # Title Ascii
+                title_text = ADDUSER_PATH.read_text(encoding="utf-8")
+                
+                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
+                with Center():
+                    with Horizontal(classes="add_user_inputs"):
+                        with Vertical():
+                            yield Label("Index:")
+                            yield QuietInput(placeholder="Ex. 2", id="index")
+                        with Vertical():
+                            yield Label("First Name:")
+                            yield QuietInput(placeholder="Ex. John", id="fname2")
+                        with Vertical():
+                            yield Label("Last Name:")
+                            yield QuietInput(placeholder="Ex. Doe", id="lname2")
+                        with Vertical():
+                            yield Label("Address:")
+                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="address2")
+                        with Vertical():
+                            yield Label("Contact No.:")
+                            yield QuietInput(placeholder="Ex. 09758767328", id="contactno2")
+                with Center():
+                    yield Button("[ansi_yellow bold]1:[/] Submit", id="edit_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
@@ -212,6 +233,9 @@ class TableScreen(BaseScreen):
                 return
             self.query_one(ContentSwitcher).current = "add_menu"
 
+        if event.button.id == "edit_user":
+            self.query_one(ContentSwitcher).current = "edit_menu"
+
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
 
@@ -220,10 +244,12 @@ class TableScreen(BaseScreen):
             lname = self.query_one("#lname", QuietInput).value
             address = self.query_one("#address", QuietInput).value
             contactno = self.query_one("#contactno", QuietInput).value
+            
             ok, msg = self.book.user_validate(fname, lname, address, contactno)
             if not ok:
                 self.notify(msg, title="ERROR", severity="error")
                 return
+            
             self.book.add(fname, lname, address, contactno)
             self.book.save()
             self.build_table()
@@ -231,3 +257,24 @@ class TableScreen(BaseScreen):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
             self.notify("User Added Succesfully!")
+
+        if event.button.id == "edit_submit":
+            index = self.query_one("#index", QuietInput).value
+            fname = self.query_one("#fname2", QuietInput).value
+            lname = self.query_one("#lname2", QuietInput).value
+            address = self.query_one("#address2", QuietInput).value
+            contactno = self.query_one("#contactno2", QuietInput).value
+
+            ok, msg = self.book.edit_validate(index, fname, lname, address, contactno)
+            if not ok:
+                self.notify(msg, title="ERROR", severity="error")
+                return
+            
+            self.book.edit(int(index) - 1, fname, lname, address, contactno)
+            self.book.save()
+            self.build_table()
+            for field_id in ("fname", "lname", "address", "contactno"):
+                self.query_one(f"#{field_id}", QuietInput).value = ""
+            self.query_one(ContentSwitcher).current = "actions"
+            self.notify("User Added Succesfully!")
+        
