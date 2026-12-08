@@ -1,5 +1,9 @@
 from pathlib import Path
-from address_book_logic import Actions
+from typing import cast, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from address_book_logic import Actions
+    from main import AddressBook
 from textual import events
 from textual.screen import Screen
 from textual.app import ComposeResult
@@ -25,7 +29,7 @@ MIN_H = 40
 class BaseScreen(Screen):
     @property
     def book(self) -> Actions:
-        return self.app.book  # type: ignore
+        return cast("AddressBook", self.app).book
 
     def on_resize(self, event: events.Resize) -> None:
         w, h = event.size
@@ -53,7 +57,6 @@ class MenuScreen(BaseScreen):
         # Title Ascii
         title_text = TITLE_PATH.read_text(encoding="utf-8")
         yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
-        # type: ignore
         # Ascii art
         art_text = ART_PATH.read_text(encoding="utf-8")
         with Center():
@@ -94,6 +97,44 @@ SEARCH_OPTIONS = [
 class TableScreen(BaseScreen):
     items: list = []
 
+    def on_mount(self) -> None:
+        table = self.query_one(DataTable)
+        table.zebra_stripes = True
+        table.cursor_type = "row"
+        self.call_after_refresh(self.build_table)
+        self.log(self.query_one("#search_type").tree)
+
+    def build_table(self) -> None:
+        table = self.query_one(DataTable)
+        cursor = table.cursor_coordinate  # remember the selection
+
+        table.clear(columns=True)
+
+        usable = max(self.size.width - OVERHEAD, len(LABELS) * 10)
+        widths = [int(usable * w) for w in WEIGHTS]
+        widths.append(usable - sum(widths))  # last column absorbs rounding
+
+        for label, width in zip(LABELS, widths):
+            table.add_column(label, width=width)
+
+        for n, item in enumerate(self.book.items, start=1):
+            table.add_row(
+                item["fname"].title(),
+                item["lname"].title(),
+                item["address"].title(),
+                item["contactno"],
+                label=str(n),
+            )
+
+        if table.row_count:
+            table.move_cursor(
+                row=min(cursor.row, table.row_count - 1),
+                column=cursor.column,
+            )
+
+    def on_resize(self, event: events.Resize) -> None:
+        self.build_table()
+
     def compose(self) -> ComposeResult:
         yield Header()
         yield Footer()
@@ -123,44 +164,6 @@ class TableScreen(BaseScreen):
             ),
             classes="actions",
         )
-
-    def on_mount(self) -> None:
-        table = self.query_one(DataTable)
-        table.zebra_stripes = True
-        table.cursor_type = "row"
-        self.call_after_refresh(self.build_table)
-        self.log(self.query_one("#search_type").tree)
-
-    def on_resize(self, event: events.Resize) -> None:
-        self.build_table()
-
-    def build_table(self) -> None:
-        table = self.query_one(DataTable)
-        cursor = table.cursor_coordinate  # remember the selection
-
-        table.clear(columns=True)
-
-        usable = max(self.size.width - OVERHEAD, len(LABELS) * 10)
-        widths = [int(usable * w) for w in WEIGHTS]
-        widths.append(usable - sum(widths))  # last column absorbs rounding
-
-        for label, width in zip(LABELS, widths):
-            table.add_column(label, width=width)
-
-        for n, item in enumerate(self.book.items, start=1):
-            table.add_row(
-                item["fname"].title(),
-                item["lname"].title(),
-                item["address"].title(),
-                item["contactno"],
-                label=str(n),
-            )
-
-        if table.row_count:
-            table.move_cursor(
-                row=min(cursor.row, table.row_count - 1),
-                column=cursor.column,
-            )
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
