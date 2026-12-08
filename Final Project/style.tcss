@@ -22,6 +22,20 @@ Footer FooterKey {
   background: ansi_black;
 }
 
+Toast {
+  background: ansi_black;
+  width: 50;
+  margin: 0 0 1 0;
+}
+
+Toast.-error {
+  border-left: outer ansi_red;
+}
+
+Toast.-information {
+  border-left: outer ansi_green;
+}
+
 /* Minimum Window Size */
 
 #warning {
