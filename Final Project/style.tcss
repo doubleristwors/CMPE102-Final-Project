@@ -135,7 +135,7 @@ DataTable > .datatable--odd-row {
 .menu {
     border: round ansi_bright_black;
     margin: 0 3;
-    height: 40%;
+    height: 100%;
     align: center middle;
 }
 
@@ -206,3 +206,6 @@ DataTable > .datatable--odd-row {
 }
 
 
+ContentSwitcher {
+    height: 1fr;
+}
