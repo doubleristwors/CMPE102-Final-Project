@@ -252,17 +252,17 @@ ContentSwitcher {
   width: 100%;
 }
 
-#index_value > SelectCurrent {
+#index > SelectCurrent {
   margin: 0 1;
   border: round ansi_bright_black;
   width: 100%;
 }
 
-#index_value:focus > SelectCurrent {
+#index:focus > SelectCurrent {
   border: round ansi_cyan;
 }
 
-#index_value > SelectCurrent:hover {
+#index > SelectCurrent:hover {
   border: round ansi_cyan;
 }
 
