@@ -8,7 +8,7 @@ venv/
 env/
 
 # Test
-base_code/
+/base_code
 
 # Environment / secrets
 .env
