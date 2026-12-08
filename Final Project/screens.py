@@ -173,24 +173,35 @@ class TableScreen(BaseScreen):
                         "[ansi_yellow bold]3:[/] Delete User", id="delete_user"
                     )
                     yield Button("[ansi_yellow bold]4:[/] Back", id="back")
+
             # Add Menu, for creating new users in the table
-            with Container(id="add_menu", classes="menu"):
+            with Container(id="add_menu", classes="menu buttons"):
                 # Title Ascii
                 title_text = ADDUSER_PATH.read_text(encoding="utf-8")
                 yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
-                with Horizontal(classes="add_user_inputs"):
-                    with Vertical():
-                        yield Label("First Name:")
-                        yield QuietInput(placeholder="Ex. John", id="fname")
-                    with Vertical():
-                        yield Label("Last Name:")
-                        yield QuietInput(placeholder="Ex. Doe", id="lname")
-                    with Vertical():
-                        yield Label("Address:")
-                        yield QuietInput(placeholder="Ex. 123 Maple St.", id="address")
-                    with Vertical():
-                        yield Label("Contact No.:")
-                        yield QuietInput(placeholder="Ex. 09758767328", id="contactno")
+                with Center():
+                    with Horizontal(
+                        classes="add_user_inputs",
+                    ):
+                        with Vertical():
+                            yield Label("First Name:")
+                            yield QuietInput(placeholder="Ex. John", id="fname")
+                        with Vertical():
+                            yield Label("Last Name:")
+                            yield QuietInput(placeholder="Ex. Doe", id="lname")
+                        with Vertical():
+                            yield Label("Address:")
+                            yield QuietInput(
+                                placeholder="Ex. 123 Maple St.", id="address"
+                            )
+                        with Vertical():
+                            yield Label("Contact No.:")
+                            yield QuietInput(
+                                placeholder="Ex. 09758767328", id="contactno"
+                            )
+                with Center():
+                    yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
+                    yield Button("[ansi_yellow bold]2:[/] Back", id="back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
@@ -198,5 +209,6 @@ class TableScreen(BaseScreen):
             # self.book.add("TestFirst", "TestLast", "TestAddres", "TestContact")
             # self.build_table()
             # self.book.save()
+
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
