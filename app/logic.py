@@ -5,6 +5,8 @@ MAX_CONTACTS = 100
 
 # Logic for Address Book, (adding, deleting, editing, searching)
 class Actions:
+    items: list[dict]
+    
     def __init__(self, path):
         self.path = path
         self.items = []
@@ -26,7 +28,20 @@ class Actions:
             {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
         )
 
-    def name_validate(self, string, label, min_length, max_length):
+    def edit(self, index: int, fname: str, lname: str, address: str, contactno: str) -> None:
+        item = {
+            "fname": fname or self.items[index]["fname"],
+            "lname": lname or self.items[index]["lname"],
+            "address": address or self.items[index]["address"],
+            "contactno": contactno or self.items[index]["contactno"]
+        }
+
+        # with open("out.txt", "rw") as f:
+        #     print(item, file=f)
+
+        self.items[index] = item
+
+    def name_validate(self, string, label, min_length, max_length) -> tuple[bool, str]:
         string = string.strip()
         allowed = " '-"
         if not string:
@@ -88,6 +103,22 @@ class Actions:
         if not ok:
             return False, errormsg
         return True, ""
+
+    def edit_validate(self, index: str, fname: str, lname: str, address: str, contactno: str):
+        try:
+            index_num = int(index)
+        except ValueError:
+            return False, f"Index must be a number"
+        
+        if 1 > index_num > 100:
+            return False, f"Index is out of range (1-100)"
+        elif self.items[index_num] is None:
+            return False, f"User not found at index {index_num}"
+        else:
+            return True, ""  
+
+        
+            
 
     def list_validate(self):
         if len(self.items) >= 100:
