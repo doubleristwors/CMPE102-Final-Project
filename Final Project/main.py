@@ -6,6 +6,7 @@ from address_book_logic import Actions
 
 class AddressBook(App):
     CSS_PATH = "style.tcss"
+    NOTIFICATION_TIMEOUT = 2
     BINDINGS = [Binding(key="q", action="quit", description="Quit the app")]
 
     def __init__(self, **kwargs):
@@ -16,7 +17,6 @@ class AddressBook(App):
         self.push_screen(MenuScreen())
         self.title = "Address Book.py"
         self.sub_title = "A CMPE 102 Final Project"
-
 
 
 if __name__ == "__main__":
