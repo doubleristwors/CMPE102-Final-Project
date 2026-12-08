@@ -75,3 +75,18 @@ class Actions:
             )
         else:
             return True, ""
+
+    def user_validate(self, fname, lname, address, contactno):
+        ok, errormsg = self.name_validate(fname, "First Name", 2, 30)
+        if not ok:
+            return False, errormsg
+        ok, errormsg = self.name_validate(lname, "Last Name", 2, 30)
+        if not ok:
+            return False, errormsg
+        ok, errormsg = self.address_validate(address, "Address", 3, 100)
+        if not ok:
+            return False, errormsg
+        ok, errormsg = self.contact_validate(contactno, "First Name", 11)
+        if not ok:
+            return False, errormsg
+        return True, ""
