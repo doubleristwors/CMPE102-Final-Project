@@ -205,6 +205,10 @@ class TableScreen(BaseScreen):
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
+            ok, msg = self.book.list_validate()
+            if not ok:
+                self.notify(msg, title="ERROR", severity="error")
+                return
             self.query_one(ContentSwitcher).current = "add_menu"
 
         if event.button.id == "back":
@@ -217,12 +221,12 @@ class TableScreen(BaseScreen):
             contactno = self.query_one("#contactno", QuietInput).value
             ok, msg = self.book.user_validate(fname, lname, address, contactno)
             if not ok:
-                self.notify(msg, severity="error")
-            if ok:
-                self.book.add(fname, lname, address, contactno)
-                self.book.save()
-                self.build_table()
-                for field_id in ("fname", "lname", "address", "contactno"):
-                    self.query_one(f"#{field_id}", QuietInput).value = ""
-                self.query_one(ContentSwitcher).current = "actions"
-                self.notify("User Added Succesfully!")
+                self.notify(msg, title="ERROR", severity="error")
+                return
+            self.book.add(fname, lname, address, contactno)
+            self.book.save()
+            self.build_table()
+            for field_id in ("fname", "lname", "address", "contactno"):
+                self.query_one(f"#{field_id}", QuietInput).value = ""
+            self.query_one(ContentSwitcher).current = "actions"
+            self.notify("User Added Succesfully!")
