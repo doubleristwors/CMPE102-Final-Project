@@ -54,7 +54,7 @@ Footer FooterKey {
 #art {
     width: auto;
     align: center middle;
-    margin: 2 2;
+    margin: 4 0 0 0;
 }
 
 MenuScreen .buttons {
@@ -132,26 +132,26 @@ DataTable > .datatable--odd-row {
 }
 
 /* Table Screen -> Actions CSS */
-.actions {
+.menu {
     border: round ansi_bright_black;
     margin: 0 3;
     height: 40%;
     align: center middle;
 }
 
-.actions Label {
+.menu Label {
     width: 100%;
     content-align: center middle;
 }
 
-.actions > .buttons {
+.menu > .buttons {
     width: 100%;
     height: auto;
     align: center middle;
     margin: 0 1;
 }
 
-.actions > .buttons Button {
+.menu > .buttons Button {
     width: 1fr;
     height: 5;
     margin: 0 3;
@@ -159,7 +159,7 @@ DataTable > .datatable--odd-row {
 
 
 /* Table Screen -> Actions -> Search Filed CSS */
-.search {
+#search_bar {
     align: left bottom;
     height: auto;
     margin: 0 4;
@@ -204,4 +204,5 @@ DataTable > .datatable--odd-row {
     text-wrap: nowrap;
     text-overflow: ellipsis;
 }
+
 
