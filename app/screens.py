@@ -101,6 +101,7 @@ SEARCH_OPTIONS = [
 ]
 ACTIONS_PATH = ROOT / "ascii/actions.txt"
 ADDUSER_PATH = ROOT / "ascii/adduser.txt"
+EDITUSER_PATH = ROOT / "ascii/edituser.txt"
 
 
 def button_label(index: int, name: str) -> Button:
@@ -205,18 +206,26 @@ class TableScreen(BaseScreen):
                             )
                 with Center():
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
-                    yield Button("[ansi_yellow bold]2:[/] Back", id="back")
+                    yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
             with Container(id="edit_menu", classes="menu buttons submenu"):
                 # Title Ascii
-                title_text = ADDUSER_PATH.read_text(encoding="utf-8")
+                title_text = EDITUSER_PATH.read_text(encoding="utf-8")
 
                 yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
                 with Center():
                     with Horizontal(classes="user_inputs"):
-                        with Vertical():
+                        with Vertical(id="index_picker"):
                             yield Label("Index:")
-                            yield QuietInput(placeholder="Ex. 2", id="index")
+                            yield Select(
+                                [
+                                    (str(i), str(i))
+                                    for i in range(1, len(self.book.items) + 1)
+                                ],
+                                prompt="Search Option",
+                                allow_blank=False,
+                                id="index_value",
+                            )
                         with Vertical():
                             yield Label("First Name:")
                             yield QuietInput(placeholder="Ex. John", id="edit_fname")
@@ -235,7 +244,7 @@ class TableScreen(BaseScreen):
                             )
                 with Center():
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="edit_submit")
-                    yield Button("[ansi_yellow bold]2:[/] Back", id="back")
+                    yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
@@ -248,8 +257,11 @@ class TableScreen(BaseScreen):
         if event.button.id == "edit_user":
             self.query_one(ContentSwitcher).current = "edit_menu"
 
+        if event.button.id == "sub_back":
+            self.query_one(ContentSwitcher).current = "actions"
+
         if event.button.id == "back":
-            self.app.pop_screen()  # return to the previous page
+            self.app.pop_screen()
 
         if event.button.id == "add_submit":
             fname = self.query_one("#add_fname", QuietInput).value
