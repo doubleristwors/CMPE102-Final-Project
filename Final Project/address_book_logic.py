@@ -1,6 +1,8 @@
 import json
 
 MAX_CONTACTS = 100
+
+
 # Logic for Address Book, (adding, deleting, editing, searching)
 class Actions:
     def __init__(self, path):
@@ -26,3 +28,19 @@ class Actions:
             {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
         )
 
+    def name_validate(self, string, label, min_length, max_length):
+        string = string.strip()
+        allowed = " '-"
+        if not string:
+            return False, f"{label} cannot be empty"
+        elif not all(ch.isalpha() or ch in allowed for ch in string) or not any(
+            ch.isalpha() for ch in string
+        ):
+            return False, f"{label} can only contain letters, spaces, ' and -"
+        elif not min_length <= len(string) <= max_length:
+            return (
+                False,
+                f"{label} must be between {min_length} and {max_length} characters",
+            )
+        else:
+            return True, ""
