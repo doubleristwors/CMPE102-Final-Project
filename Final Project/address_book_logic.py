@@ -86,7 +86,7 @@ class Actions:
         ok, errormsg = self.address_validate(address, "Address", 3, 100)
         if not ok:
             return False, errormsg
-        ok, errormsg = self.contact_validate(contactno, "First Name", 11)
+        ok, errormsg = self.contact_validate(contactno, "Contact Number", 11)
         if not ok:
             return False, errormsg
         return True, ""
