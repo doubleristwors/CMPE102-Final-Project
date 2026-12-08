@@ -26,7 +26,7 @@ class Actions:
             {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
         )
 
-    def name_validate(self, string, label, min_length, max_length):
+    def name_validate(self, string: str, label: str, min_length: int, max_length: int):
         string = string.strip()
         allowed = " '-"
         if not string:
@@ -43,7 +43,9 @@ class Actions:
         else:
             return True, ""
 
-    def address_validate(self, string, label, min_length, max_length):
+    def address_validate(
+        self, string: str, label: str, min_length: int, max_length: int
+    ):
         string = string.strip()
         allowed = " ,.-#'"
         if not string:
@@ -60,7 +62,7 @@ class Actions:
         else:
             return True, ""
 
-    def contact_validate(self, num, label, length):
+    def contact_validate(self, num: str, label: str, length: int):
         num = num.replace("-", "").replace(" ", "").strip()
         if not num:
             return False, f"{label} cannot be empty"
