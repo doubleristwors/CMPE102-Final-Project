@@ -21,8 +21,8 @@ from textual.widgets import (
 )
 
 DATA_PATH = Path(__file__).parent / "logbook.json"
-TITLE_PATH = Path(__file__).parent / "title.txt"
-ART_PATH = Path(__file__).parent / "art.txt"
+TITLE_PATH = Path(__file__).parent / "ascii/title.txt"
+ART_PATH = Path(__file__).parent / "ascii/art.txt"
 MIN_W = 100
 MIN_H = 40
 
@@ -98,6 +98,8 @@ SEARCH_OPTIONS = [
     ("Address", "address"),
     ("Contact No.", "contactno"),
 ]
+ACTIONS_PATH = Path(__file__).parent / "ascii/actions.txt"
+ADDUSER_PATH = Path(__file__).parent / "ascii/adduser.txt"
 
 
 class TableScreen(BaseScreen):
@@ -151,6 +153,9 @@ class TableScreen(BaseScreen):
         with ContentSwitcher(initial="actions"):
             # Main Menu, all actions and search bar
             with Container(id="actions", classes="menu"):
+                # Title Ascii
+                title_text = ACTIONS_PATH.read_text(encoding="utf-8")
+                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
                 with Container(id="search_bar"):
                     yield Label("Search for User?")
                     with Horizontal(classes="search_field"):
@@ -170,6 +175,9 @@ class TableScreen(BaseScreen):
                     yield Button("[ansi_yellow bold]4:[/] Back", id="back")
             # Add Menu, for creating new users in the table
             with Container(id="add_menu", classes="menu"):
+                # Title Ascii
+                title_text = ADDUSER_PATH.read_text(encoding="utf-8")
+                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
                 with Horizontal(classes="add_user_inputs"):
                     with Vertical():
                         yield Label("First Name:")
