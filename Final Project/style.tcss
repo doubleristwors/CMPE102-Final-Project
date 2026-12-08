@@ -5,39 +5,39 @@
 /* ========================================== */
 
 Screen {
-    background: ansi_default;
-    border: round ansi_cyan;
+  background: ansi_default;
+  border: round ansi_cyan;
 }
 
 Header {
-    background: ansi_default;
-    color: ansi_green;
+  background: ansi_default;
+  color: ansi_green;
 }
 
 Footer {
-    background: ansi_black;
+  background: ansi_black;
 }
 
 Footer FooterKey {
-    background: ansi_black;
+  background: ansi_black;
 }
 
 /* Minimum Window Size */
 
 #warning {
-    display: none;
-    width: 100%;
-    height: 100%;
-    content-align: center middle;
-    text-align: center;
+  display: none;
+  width: 100%;
+  height: 100%;
+  content-align: center middle;
+  text-align: center;
 }
 
 .too-small #warning {
-    display: block;
+  display: block;
 }
 
 .too-small .buttons {
-    display: none;
+  display: none;
 }
 
 /* ========================================== */
@@ -45,22 +45,22 @@ Footer FooterKey {
 /* ========================================== */
 
 #title {
-    background: ansi_default;
-    padding: 5 0 0 0;
-    margin: -1 -1;
-    text-align: center;
+  background: ansi_default;
+  padding: 5 0 0 0;
+  margin: -1 -1;
+  text-align: center;
 }
 
 #art {
-    width: auto;
-    align: center middle;
-    margin: 4 0 0 0;
+  width: auto;
+  align: center middle;
+  margin: 4 0 0 0;
 }
 
 MenuScreen .buttons {
-    width: 100%;
-    height: 30vh;
-    align: center middle;
+  width: 100%;
+  height: 30vh;
+  align: center middle;
 }
 
 /* ========================================== */
@@ -68,19 +68,19 @@ MenuScreen .buttons {
 /* ========================================== */
 
 .buttons Button {
-    background: ansi_default;
-    padding: 0 1;
-    border: round ansi_bright_black;
-    text-align: center;
-    content-align: left middle;
-    width: 40;
-    color: ansi_cyan;
-    text-wrap: nowrap;
+  background: ansi_default;
+  padding: 0 1;
+  border: round ansi_bright_black;
+  text-align: center;
+  content-align: left middle;
+  width: 40;
+  color: ansi_cyan;
+  text-wrap: nowrap;
 }
 
 .buttons Button:hover, Button:focus {
-    border: round ansi_cyan;
-    text-style: bold;
+  border: round ansi_cyan;
+  text-style: bold;
 }
 
 /* ========================================== */
@@ -88,140 +88,146 @@ MenuScreen .buttons {
 /* ========================================== */
 
 TableScreen {
-    align: center top;
+  align: center top;
 }
 
 
 /* Table Screen -> DataTable CSS */
 DataTable {
-    background: ansi_default;
-    color: ansi_default;
-    width: 1fr;
-    max-width: 100%;
-    margin: 0 3;
-    overflow-x: hidden;
-    height: 100%;
-    scrollbar-background: ansi_default;
-    scrollbar-color: ansi_cyan;
-    border: round ansi_bright_black;
+  background: ansi_default;
+  color: ansi_default;
+  width: 1fr;
+  max-width: 100%;
+  margin: 0 3;
+  overflow-x: hidden;
+  height: 100%;
+  scrollbar-background: ansi_default;
+  scrollbar-color: ansi_cyan;
+  border: round ansi_bright_black;
 }
 
 DataTable > .datatable--header {
-    background: ansi_default;
-    color: ansi_cyan;
-    text-style: bold;
+  background: ansi_default;
+  color: ansi_cyan;
+  text-style: bold;
 }
 
 DataTable > .datatable--cursor {
-    background: ansi_yellow;
-    color: ansi_black;
+  background: ansi_yellow;
+  color: ansi_black;
 }
 
 DataTable > .datatable--even-row {
-    background: ansi_bright_black;
+  background: ansi_bright_black;
 }
 
 DataTable > .datatable--odd-row {
-    background: ansi_black;
+  background: ansi_black;
 }
 
 #data_table_container {
-    align: center middle;
-    height: 60%;
-    width: 100%;
+  align: center middle;
+  height: 60%;
+  width: 100%;
 }
 
 /* Table Screen -> Actions CSS */
 .menu {
-    border: round ansi_bright_black;
-    margin: 0 3;
-    height: 100%;
-    align: center middle;
+  border: round ansi_bright_black;
+  margin: 0 3;
+  height: 100%;
+  align: center top;
 }
 
 .menu Label {
-    width: 100%;
-    content-align: center middle;
+  width: 100%;
+  content-align: center middle;
 }
 
 .menu > .buttons {
-    width: 100%;
-    height: auto;
-    align: center middle;
-    margin: 0 1;
+  width: 100%;
+  height: auto;
+  align: center middle;
+  margin: 0 1;
 }
 
 .menu > .buttons Button {
-    width: 1fr;
-    height: 5;
-    margin: 0 3;
+  width: 1fr;
+  height: 5;
+  margin: 0 3;
 }
 
 
 /* Table Screen -> Actions -> Search Filed CSS */
 #search_bar {
-    align: left bottom;
-    height: auto;
-    margin: 0 4;
+  align: left bottom;
+  height: auto;
+  margin: 0 4;
 
 }
 
 .search_field {
-    height: auto;
+  height: auto;
 }
 #search_input {
-    width: 1fr;
-    height: 3;
-    border: round ansi_bright_black;
+  width: 1fr;
+  height: 3;
+  border: round ansi_bright_black;
 }
 
 #search_input:hover, #search_input:focus {
-    border: round ansi_cyan;
+  border: round ansi_cyan;
 }
 
 #search_type {
-    width: 15%;
-    min-width: 22;
-    height: 3;
+  width: 15%;
+  min-width: 22;
+  height: 3;
 
 }
 
 #search_type > SelectCurrent {
-    border: round ansi_bright_black;
-    width: 100%;
+  border: round ansi_bright_black;
+  width: 100%;
 }
 
 #search_type:focus > SelectCurrent {
-    border: round ansi_cyan;
+  border: round ansi_cyan;
 
 }
 
 #search_type > SelectCurrent:hover {
-    border: round ansi_cyan;
+  border: round ansi_cyan;
 }
 
 #search_type > SelectCurrent #label {
-    text-wrap: nowrap;
-    text-overflow: ellipsis;
+  text-wrap: nowrap;
+  text-overflow: ellipsis;
 }
 
 
 ContentSwitcher {
-    height: 1fr;
+  height: 1fr;
+}
+
+/*Add Menu CSS*/ 
+
+.menu > #title{
+  padding: 2 0 0 0;
 }
 
 .add_user_inputs{
-    height: auto;
+  height: auto;
 }
 
 .add_user_inputs Vertical{
-    height: auto;
+  height: auto;
 }
 
 .add_user_inputs QuietInput{
-    border: round ansi_bright_black;
+  border: round ansi_bright_black;
 }
 
 .add_user_inputs QuietInput:hover, QuietInput:focus{
-    border: round ansi_cyan;
+  border: round ansi_cyan;
 }
