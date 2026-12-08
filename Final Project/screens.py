@@ -212,3 +212,11 @@ class TableScreen(BaseScreen):
 
         if event.button.id == "back":
             self.app.pop_screen()  # return to the previous page
+
+        if event.button.id == "add_submit":
+            ok, errormsg = self.book.name_validate(
+                self.query_one("#fname", QuietInput).value, "First Name", 2, 30
+            )
+            if not ok:
+                self.notify(errormsg, severity="error")
+                return
