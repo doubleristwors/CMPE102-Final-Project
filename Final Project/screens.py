@@ -63,11 +63,9 @@ class MenuScreen(BaseScreen):
             yield Static(f"[ansi_green]{art_text}[/]", id="art")
 
         # Main Menu
-        yield Container(
-            Button("[ansi_yellow bold]1:[/] Open Table", id="table_screen"),
-            Button("[ansi_yellow bold]2:[/] Quit", id="quit"),
-            classes="buttons",
-        )
+        with Container(classes="buttons"):
+            yield Button("[ansi_yellow bold]1:[/] Open Table", id="table_screen")
+            yield Button("[ansi_yellow bold]2:[/] Quit", id="quit")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "table_screen":
@@ -140,30 +138,22 @@ class TableScreen(BaseScreen):
         yield Footer()
         yield Static(id="warning")
         yield Container(DataTable(), id="data_table_container")
-        yield Container(
-            Container(
-                Label("Search for User?"),
-                Horizontal(
-                    Input(placeholder="test placeholder", id="search_input"),
-                    Select(
+        with Container(id="actions", classes="menu"):
+            with Container(id="search_bar"):
+                yield Label("Search for User?")
+                with Horizontal(classes="search_field"):
+                    yield Input(placeholder="test placeholder", id="search_input")
+                    yield Select(
                         SEARCH_OPTIONS,
                         prompt="Search Option",
                         allow_blank=False,
                         id="search_type",
-                    ),
-                    classes="search_field",
-                ),
-                classes="search",
-            ),
-            Horizontal(
-                Button("[ansi_yellow bold]1:[/] Add User", id="add_user"),
-                Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user"),
-                Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user"),
-                Button("[ansi_yellow bold]4:[/] Back", id="back"),
-                classes="buttons",
-            ),
-            classes="actions",
-        )
+                    )
+            with Horizontal(classes="buttons"):
+                yield Button("[ansi_yellow bold]1:[/] Add User", id="add_user")
+                yield Button("[ansi_yellow bold]2:[/] Edit User", id="edit_user")
+                yield Button("[ansi_yellow bold]3:[/] Delete User", id="delete_user")
+                yield Button("[ansi_yellow bold]4:[/] Back", id="back")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "add_user":
