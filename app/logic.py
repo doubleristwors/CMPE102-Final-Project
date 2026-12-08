@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 MAX_CONTACTS = 100
 
@@ -20,6 +21,7 @@ class Actions:
             self.items = []
 
     def save(self):
+        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "w") as f:
             json.dump(self.items, f, indent=4)
 
@@ -116,12 +118,9 @@ class Actions:
         except ValueError:
             return False, f"Index must be a number"
 
-        if 1 > index_num > 100:
-            return False, f"Index is out of range (1-100)"
-        elif self.items[index_num] is None:
-            return False, f"User not found at index {index_num}"
-        else:
-            return True, ""
+        if not 1 <= index_num <= len(self.items):
+            return False, f"Index is out of range (1-{len(self.items)})"
+        return True, ""
 
     def list_validate(self):
         if len(self.items) >= 100:
