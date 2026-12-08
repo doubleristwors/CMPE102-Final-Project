@@ -154,7 +154,7 @@ DataTable > .datatable--odd-row {
 }
 
 .menu Label {
-  width: 100%;
+  width: 1fr;
   content-align: center middle;
 }
 
@@ -228,7 +228,7 @@ ContentSwitcher {
 
 
 .menu > #title{
-  padding: 2 0 2 0;
+  padding: 1 0 2 0;
 }
 
 .user_inputs{
@@ -238,11 +238,32 @@ ContentSwitcher {
 
 .user_inputs Vertical{
   height: auto;
+  width: 1fr;
+
+}
+
+#index_picker{
+  width: 10%
 }
 
 .user_inputs QuietInput{
   border: round ansi_bright_black;
   margin: 0 1;
+  width: 100%;
+}
+
+#index_value > SelectCurrent {
+  margin: 0 1;
+  border: round ansi_bright_black;
+  width: 100%;
+}
+
+#index_value:focus > SelectCurrent {
+  border: round ansi_cyan;
+}
+
+#index_value > SelectCurrent:hover {
+  border: round ansi_cyan;
 }
 
 .user_inputs QuietInput:hover, QuietInput:focus{
