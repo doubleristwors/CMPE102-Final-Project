@@ -212,12 +212,14 @@ ContentSwitcher {
 
 /*Add Menu CSS*/ 
 
+
 .menu > #title{
-  padding: 2 0 0 0;
+  padding: 2 0 3 0;
 }
 
 .add_user_inputs{
   height: auto;
+  width: 95%;
 }
 
 .add_user_inputs Vertical{
@@ -226,8 +228,14 @@ ContentSwitcher {
 
 .add_user_inputs QuietInput{
   border: round ansi_bright_black;
+  margin: 0 1;
 }
 
 .add_user_inputs QuietInput:hover, QuietInput:focus{
   border: round ansi_cyan;
+}
+
+#add_menu #add_submit, #add_menu #back {
+  margin: 0 1;
+  width: 95%;
 }
