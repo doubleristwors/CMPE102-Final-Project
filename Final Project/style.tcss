@@ -209,3 +209,19 @@ DataTable > .datatable--odd-row {
 ContentSwitcher {
     height: 1fr;
 }
+
+.add_user_inputs{
+    height: auto;
+}
+
+.add_user_inputs Vertical{
+    height: auto;
+}
+
+.add_user_inputs QuietInput{
+    border: round ansi_bright_black;
+}
+
+.add_user_inputs QuietInput:hover, QuietInput:focus{
+    border: round ansi_cyan;
+}
