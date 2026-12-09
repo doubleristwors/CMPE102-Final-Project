@@ -1,5 +1,5 @@
-from pathlib import Path
 from typing import cast, TYPE_CHECKING
+from . import constants as const
 
 if TYPE_CHECKING:
     from .logic import Actions
@@ -20,17 +20,11 @@ from textual.widgets import (
     ContentSwitcher,
 )
 
-ROOT = Path(__file__).parent.parent
-DATA_PATH = ROOT / "data" / "logbook.json"
-ASCII_DIR = ROOT / "assets" / "ascii"
-MIN_W = 100
-MIN_H = 40
-
 
 def load_art(art_id):
     """Uses an ID to get the file for the ascii art,
-    ex: id = title -> ASCII_DIR / title.txt"""
-    path = ASCII_DIR / f"{art_id}.txt"
+    ex: id = title -> const.ASCII_DIR / title.txt"""
+    path = const.ASCII_DIR / f"{art_id}.txt"
     try:
         return path.read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -60,17 +54,17 @@ class BaseScreen(Screen):
 
     def on_resize(self, event: events.Resize) -> None:
         w, h = event.size
-        too_small = w < MIN_W or h < MIN_H
+        too_small = w < const.MIN_W or h < const.MIN_H
         self.screen.set_class(too_small, "too-small")
 
         if too_small:
-            wc = "red" if w < MIN_W else "green"
-            hc = "red" if h < MIN_H else "green"
+            wc = "red" if w < const.MIN_W else "green"
+            hc = "red" if h < const.MIN_H else "green"
             self.query_one("#warning", Static).update(
                 f"Terminal size too small:\n"
                 f"Width = [{wc}]{w}[/] Height = [{hc}]{h}[/]\n\n"
                 f"Needed for current config:\n"
-                f"Width = {MIN_W} Height = {MIN_H}"
+                f"Width = {const.MIN_W} Height = {const.MIN_H}"
             )
 
 
@@ -104,24 +98,6 @@ class MenuScreen(BaseScreen):
             self.app.exit()
 
 
-# Constants for DataTable
-MARGIN = 4 * 2
-PADDING = 3 * 2
-BORDER = 2
-LABEL_COL = 4
-CELL_PAD = 2 * 4
-SPARE = 2
-OVERHEAD = MARGIN + PADDING + BORDER + LABEL_COL + CELL_PAD + SPARE
-LABELS = ("First Name", "Last Name", "Address", "Contact No.")
-WEIGHTS = (0.2, 0.2, 0.4)
-SEARCH_OPTIONS = [
-    ("First Name", "fname"),
-    ("Last Name", "lname"),
-    ("Address", "address"),
-    ("Contact No.", "contactno"),
-]
-
-
 class TableScreen(BaseScreen):
     items: list = []
 
@@ -138,11 +114,11 @@ class TableScreen(BaseScreen):
 
         table.clear(columns=True)
 
-        usable = max(self.size.width - OVERHEAD, len(LABELS) * 10)
-        widths = [int(usable * w) for w in WEIGHTS]
+        usable = max(self.size.width - const.OVERHEAD, len(const.LABELS) * 10)
+        widths = [int(usable * w) for w in const.WEIGHTS]
         widths.append(usable - sum(widths))  # last column absorbs rounding
 
-        for label, width in zip(LABELS, widths):
+        for label, width in zip(const.LABELS, widths):
             table.add_column(label, width=width)
 
         for n, item in enumerate(self.book.items, start=1):
@@ -188,7 +164,7 @@ class TableScreen(BaseScreen):
                     with Horizontal(classes="search_field"):
                         yield Input(placeholder="test placeholder", id="search_input")
                         yield Select(
-                            SEARCH_OPTIONS,
+                            const.SEARCH_OPTIONS,
                             prompt="Search Option",
                             allow_blank=True,
                             id="search_type",
