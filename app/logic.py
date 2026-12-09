@@ -37,8 +37,12 @@ class Actions:
         }
         self.items[index] = item
 
-    def delete(self, index: int):
-        self.items.pop(index)
+    def delete(self, index: str):
+        try:
+            index_num = int(index)
+        except ValueError:
+            return False, "Index must be a number"
+        self.items.pop(index_num)
 
     def name_validate(self, string, label, min_length, max_length) -> tuple[bool, str]:
         string = string.strip()
@@ -84,7 +88,7 @@ class Actions:
         else:
             return True, ""
 
-    def user_validate(self, fname, lname, address, contactno):
+    def user_validate(self, fname: str, lname: str, address: str, contactno: str):
         ok, errormsg = self.name_validate(fname, "First Name", 2, 30)
         if not ok:
             return False, errormsg
@@ -103,11 +107,11 @@ class Actions:
         try:
             index_num = int(index)
         except ValueError:
-            return False, f"Index must be a number"
+            return False, "Index must be a number"
 
         if not 1 <= index_num <= len(self.items):
             return False, f"Index is out of range (1-{len(self.items)})"
-        return True, ""
+        return self.user_validate(fname, lname, address, contactno)
 
     def list_validate(self):
         if len(self.items) >= 100:
