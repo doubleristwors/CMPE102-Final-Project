@@ -58,18 +58,24 @@ Toast.-information {
 /* Main Menu CSS                              */
 /* ========================================== */
 
-#title {
+
+
+.ascii_title {
   background: ansi_default;
-  padding: 5 0 0 0;
   margin: -1 -1;
   text-align: center;
 }
 
-#art {
+#title.ascii_title{
+  margin: 5 0 0 0;
+}
+
+#art.ascii_title{
   width: auto;
-  align: center middle;
+  text-align: left;
   margin: 4 0 0 0;
 }
+
 
 MenuScreen .buttons {
   width: 100%;
@@ -227,9 +233,12 @@ ContentSwitcher {
 /*Add Menu CSS*/ 
 
 
-.menu > #title{
+.menu > .ascii_title{
   padding: 1 0 2 0;
 }
+
+
+
 
 .user_inputs{
   height: auto;
@@ -243,7 +252,7 @@ ContentSwitcher {
 }
 
 #index_picker{
-  width: 10%
+  width: 20%
 }
 
 .user_inputs QuietInput{
