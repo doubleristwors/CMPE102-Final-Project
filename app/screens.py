@@ -1,3 +1,4 @@
+from os import name
 from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
@@ -22,10 +23,35 @@ from textual.widgets import (
 
 ROOT = Path(__file__).parent.parent
 DATA_PATH = ROOT / "data" / "logbook.json"
-TITLE_PATH = ROOT / "ascii/title.txt"
-ART_PATH = ROOT / "ascii/art.txt"
+ASCII_DIR = ROOT / "assets" / "ascii"
 MIN_W = 100
 MIN_H = 40
+
+
+def load_art(art_id):
+    """Uses an ID to get the file for the ascii art,
+    ex: id = title -> ASCII_DIR / title.txt"""
+    path = ASCII_DIR / f"{art_id}.txt"
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return f"[missing art: {art_id}]"
+
+
+def art_widget(art_id, color="ansi_yellow"):
+    """Uses an ID for both the Static widget's
+    id and id for loading its art to reduce redundancy
+    of typing the id twice. Color defaults to ansi_yellow"""
+    return Static(f"[{color}]{load_art(art_id)}[/]", id=art_id)
+
+
+def button_label(index: int, button_label: str, default_id=None) -> Button:
+    """Function for creating the button content, purpose?
+    avoid redundancy with having to retype the color, the number, then etc.
+    BUT if id is to be different the button content, ID can be manually typed"""
+    if default_id is None:
+        default_id = button_label
+    return Button(f"[ansi_yellow bold]{index}:[/] {button_label.title()}", id="_".join(default_id.split(" ")))
 
 
 class BaseScreen(Screen):
@@ -64,17 +90,14 @@ class MenuScreen(BaseScreen):
         yield Footer()
 
         # Title Ascii
-        title_text = TITLE_PATH.read_text(encoding="utf-8")
-        yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
+        yield art_widget("title")
         # Ascii art
-        art_text = ART_PATH.read_text(encoding="utf-8")
         with Center():
-            yield Static(f"[ansi_green]{art_text}[/]", id="art")
-
+            yield art_widget("art", "ansi_green")
         # Main Menu
         with Container(classes="buttons"):
-            yield Button("[ansi_yellow bold]1:[/] Open Table", id="table_screen")
-            yield Button("[ansi_yellow bold]2:[/] Quit", id="quit")
+            yield button_label(1, "Open Table", "table_screen")
+            yield button_label(2, "quit")
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         if event.button.id == "table_screen":
@@ -99,13 +122,6 @@ SEARCH_OPTIONS = [
     ("Address", "address"),
     ("Contact No.", "contactno"),
 ]
-ACTIONS_PATH = ROOT / "ascii/actions.txt"
-ADDUSER_PATH = ROOT / "ascii/adduser.txt"
-EDITUSER_PATH = ROOT / "ascii/edituser.txt"
-
-
-def button_label(index: int, name: str) -> Button:
-    return Button(f"[ansi_yellow bold]{index}:[/] {name.title()}", id="_".join(name.split(" ")))
 
 
 class TableScreen(BaseScreen):
@@ -168,8 +184,7 @@ class TableScreen(BaseScreen):
             # Main Menu, all actions and search bar
             with Container(id="actions", classes="menu"):
                 # Title Ascii
-                title_text = ACTIONS_PATH.read_text(encoding="utf-8")
-                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
+                yield art_widget("actions")
                 with Container(id="search_bar"):
                     yield Label("Search for User?")
                     with Horizontal(classes="search_field"):
@@ -189,8 +204,7 @@ class TableScreen(BaseScreen):
             # Add Menu, for creating new users in the table
             with Container(id="add_menu", classes="menu buttons submenu"):
                 # Title Ascii
-                title_text = ADDUSER_PATH.read_text(encoding="utf-8")
-                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
+                yield art_widget("adduser")
                 with Center():
                     with Horizontal(classes="user_inputs"):
                         with Vertical():
@@ -206,14 +220,44 @@ class TableScreen(BaseScreen):
                             yield Label("Contact No.:")
                             yield QuietInput(placeholder="Ex. 09758767328", id="add_contactno")
                 with Center():
-                    yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
-                    yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
+                    yield button_label(1, "submit", "add_submit")
+                    yield button_label(2, "back", "sub_back")
 
             # Edit Menu, for editing users in the table
             with Container(id="edit_menu", classes="menu buttons submenu"):
                 # Title Ascii
-                title_text = EDITUSER_PATH.read_text(encoding="utf-8")
-                yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
+                yield art_widget("edituser")
+                with Center():
+                    with Horizontal(classes="user_inputs"):
+                        with Vertical(id="index_picker"):
+                            yield Label("Index:")
+                            yield Select(
+                                [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)],
+                                prompt="Index",
+                                allow_blank=True,
+                                disabled=not self.book.items,
+                                id="index",
+                            )
+                        with Vertical():
+                            yield Label("First Name:")
+                            yield QuietInput(placeholder="Ex. John", id="edit_fname")
+                        with Vertical():
+                            yield Label("Last Name:")
+                            yield QuietInput(placeholder="Ex. Doe", id="edit_lname")
+                        with Vertical():
+                            yield Label("Address:")
+                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="edit_address")
+                        with Vertical():
+                            yield Label("Contact No.:")
+                            yield QuietInput(placeholder="Ex. 09758767328", id="edit_contactno")
+                with Center():
+                    yield button_label(1, "submit", "edit_submit")
+                    yield button_label(2, "back", "sub_back")
+
+            # Delete User Menu, for deleting users
+            with Container(id="delete_menu", classes="menu buttons submenu"):
+                # Title Ascii
+                yield art_widget("deleteuser")
                 with Center():
                     with Horizontal(classes="user_inputs"):
                         with Vertical(id="index_picker"):
