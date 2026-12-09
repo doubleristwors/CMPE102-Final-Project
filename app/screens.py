@@ -49,8 +49,8 @@ def button_label(index: int, button_label: str, default_id=None) -> Button:
 
 class BaseScreen(Screen):
     @property
-    def book(self) -> "Actions":
-        return cast("AddressBook", self.app).book
+    def book(self) -> Actions:
+        return cast(AddressBook, self.app).book
 
     def on_resize(self, event: events.Resize) -> None:
         w, h = event.size
@@ -76,6 +76,8 @@ class QuietInput(Input):
 
 
 class MenuScreen(BaseScreen):
+    """ """
+
     def compose(self) -> ComposeResult:
         yield Static(id="warning")
         # Display Header and Footer
@@ -138,13 +140,20 @@ class TableScreen(BaseScreen):
 
     def refresh_views(self) -> None:
         self.build_table()
-        selector = self.query_one("#index", Select)
-        selector.set_options([(str(i), str(i)) for i in range(1, len(self.book.items) + 1)])
-        selector.value = Select.NULL
-        selector.disabled = not self.book.items
+        for id in ("edit_index", "del_index"):
+            selector = self.query_one(f"#{id}", Select)
+            selector.set_options([(str(i), str(i)) for i in range(1, len(self.book.items) + 1)])
+            selector.value = Select.NULL
+            selector.disabled = not self.book.items
 
     def on_resize(self, event: events.Resize) -> None:
         self.build_table()
+
+    def move_table_curosr(self, pos: int):
+        grid = self.query_one(DataTable)
+        if pos < 0:
+            pos = grid.row_count + pos
+        grid.move_cursor(row=pos)
 
     def compose(self) -> ComposeResult:
         yield Header()
@@ -203,14 +212,15 @@ class TableScreen(BaseScreen):
                 yield art_widget("edituser")
                 with Center():
                     with Horizontal(classes="user_inputs"):
-                        with Vertical(id="index_picker"):
+                        with Vertical():
                             yield Label("Index:")
                             yield Select(
                                 [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)],
                                 prompt="Index",
                                 allow_blank=True,
                                 disabled=not self.book.items,
-                                id="index",
+                                id="edit_index",
+                                classes="index_select",
                             )
                         with Vertical():
                             yield Label("First Name:")
@@ -234,37 +244,28 @@ class TableScreen(BaseScreen):
                 yield art_widget("deleteuser")
                 with Center():
                     with Horizontal(classes="user_inputs"):
-                        with Vertical(id="index_picker"):
+                        with Vertical():
                             yield Label("Index:")
-                            yield Select(
-                                [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)],
-                                prompt="Index",
-                                allow_blank=True,
-                                disabled=not self.book.items,
-                                id="index",
-                            )
-                        with Vertical():
-                            yield Label("First Name:")
-                            yield QuietInput(placeholder="Ex. John", id="edit_fname")
-                        with Vertical():
-                            yield Label("Last Name:")
-                            yield QuietInput(placeholder="Ex. Doe", id="edit_lname")
-                        with Vertical():
-                            yield Label("Address:")
-                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="edit_address")
-                        with Vertical():
-                            yield Label("Contact No.:")
-                            yield QuietInput(placeholder="Ex. 09758767328", id="edit_contactno")
+                            with Center():
+                                yield Select(
+                                    [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)],
+                                    prompt="Index",
+                                    allow_blank=True,
+                                    disabled=not self.book.items,
+                                    id="del_index",
+                                    classes="index_select",
+                                )
                 with Center():
-                    yield Button("[ansi_yellow bold]1:[/] Submit", id="edit_submit")
+                    yield Button("[ansi_yellow bold]1:[/] Submit", id="delete_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
-    @on(Select.Changed, "#index")
+    @on(Select.Changed, "#edit_index")
     def fill_inputs(self, event: Select.Changed) -> None:
         if not isinstance(event.value, str):
             return
         chosen = int(event.value) - 1
         person = self.book.items[chosen]
+        self.move_table_curosr(chosen)
 
         self.query_one("#edit_fname", QuietInput).value = person["fname"].title()
         self.query_one("#edit_lname", QuietInput).value = person["lname"].title()
@@ -273,6 +274,7 @@ class TableScreen(BaseScreen):
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
+        # Menu buttons logic, Add, Edit, Delete, Back
         if event.button.id == "add_user":
             ok, msg = self.book.list_validate()
             if not ok:
@@ -280,12 +282,17 @@ class TableScreen(BaseScreen):
                 return
             self.query_one(ContentSwitcher).current = "add_menu"
 
-        # Menu buttons logic, Add, Edit, Delete, Back
         if event.button.id == "edit_user":
             if not self.book.items:
                 self.notify("No users to edit. Add a user first.")
                 return
             self.query_one(ContentSwitcher).current = "edit_menu"
+
+        if event.button.id == "delete_user":
+            if not self.book.items:
+                self.notify("No users to delete. Add a user first.")
+                return
+            self.query_one(ContentSwitcher).current = "delete_menu"
 
         if event.button.id == "sub_back":
             self.query_one(ContentSwitcher).current = "actions"
@@ -313,10 +320,12 @@ class TableScreen(BaseScreen):
             for field_id in ("add_fname", "add_lname", "add_address", "add_contactno"):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
+            self.move_table_curosr(-1)
+
             self.notify("User Added Succesfully!")
         # Edit User submission
         if event.button.id == "edit_submit":
-            index = self.query_one("#index", Select).value
+            index = self.query_one("#edit_index", Select).value
             fname = self.query_one("#edit_fname", QuietInput).value
             lname = self.query_one("#edit_lname", QuietInput).value
             address = self.query_one("#edit_address", QuietInput).value
@@ -339,4 +348,17 @@ class TableScreen(BaseScreen):
             ):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
+            self.move_table_curosr(int(index))
             self.notify("User Edited Succesfully!")
+
+        # Delete User submission
+        if event.button.id == "delete_submit":
+            index = self.query_one("#del_index", Select).value
+            if not isinstance(index, str):
+                return
+            self.book.delete(index)
+            self.book.save()
+            self.refresh_views()
+            self.query_one(ContentSwitcher).current = "actions"
+            self.move_table_curosr(int(index))
+            self.notify("User Deleted Succesfully!")
