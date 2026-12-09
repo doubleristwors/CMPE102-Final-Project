@@ -5,9 +5,9 @@ project was created for a CMPE 102 final project and is being developed toward
 the original assignment requirements: store up to 100 contacts, validate user
 input, and provide contact-management actions.
 
-> **Project status:** The Textual interface, contact listing, add/edit flows,
+> **Project status:** The Textual interface, contact listing, add/edit/delete flows,
 > field validation for new contacts, and JSON persistence are implemented.
-> Search and delete are not yet functional, even though related controls appear
+> Search is not yet functional, even though related controls appear
 > in the interface. See [Current functionality](#current-functionality) for
 > details.
 
