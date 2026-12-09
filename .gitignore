@@ -9,6 +9,7 @@ env/
 
 # Test
 /base_code
+logbook.json
 
 # Environment / secrets
 .env
