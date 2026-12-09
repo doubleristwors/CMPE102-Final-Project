@@ -152,7 +152,7 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 │   └───ascii/              # Title, Labels, Art
 │
 ├── data/
-│   └── logbook.json        # Runtime address-book data (includes sample entries)
+│   └── logbook.json        # Does not exist until app is initialized
 └── base_code/              # Earlier assignment/reference implementation files
 ```
 
