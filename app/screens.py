@@ -1,4 +1,3 @@
-from os import name
 from pathlib import Path
 from typing import cast, TYPE_CHECKING
 
@@ -42,7 +41,7 @@ def art_widget(art_id, color="ansi_yellow"):
     """Uses an ID for both the Static widget's
     id and id for loading its art to reduce redundancy
     of typing the id twice. Color defaults to ansi_yellow"""
-    return Static(f"[{color}]{load_art(art_id)}[/]", id=art_id)
+    return Static(f"[{color}]{load_art(art_id)}[/]", id=art_id, classes="ascii_title")
 
 
 def button_label(index: int, button_label: str, default_id=None) -> Button:
@@ -88,11 +87,10 @@ class MenuScreen(BaseScreen):
         # Display Header and Footer
         yield Header()
         yield Footer()
-
         # Title Ascii
         yield art_widget("title")
-        # Ascii art
         with Center():
+            # Ascii art
             yield art_widget("art", "ansi_green")
         # Main Menu
         with Container(classes="buttons"):
