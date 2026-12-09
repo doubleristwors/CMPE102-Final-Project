@@ -25,34 +25,27 @@ class Actions:
         with open(self.path, "w") as f:
             json.dump(self.items, f, indent=4)
 
-    def add(self, fname, lname, address, contactno):
-        self.items.append(
-            {"fname": fname, "lname": lname, "address": address, "contactno": contactno}
-        )
+    def add(self, fname: str, lname: str, address: str, contactno: str) -> None:
+        self.items.append({"fname": fname, "lname": lname, "address": address, "contactno": contactno})
 
-    def edit(
-        self, index: int, fname: str, lname: str, address: str, contactno: str
-    ) -> None:
+    def edit(self, index: int, fname: str, lname: str, address: str, contactno: str) -> None:
         item = {
             "fname": fname or self.items[index]["fname"],
             "lname": lname or self.items[index]["lname"],
             "address": address or self.items[index]["address"],
             "contactno": contactno or self.items[index]["contactno"],
         }
-
-        # with open("out.txt", "rw") as f:
-        #     print(item, file=f)
-
         self.items[index] = item
+
+    def delete(self, index: int):
+        self.items.pop(index)
 
     def name_validate(self, string, label, min_length, max_length) -> tuple[bool, str]:
         string = string.strip()
         allowed = " '-"
         if not string:
             return False, f"{label} cannot be empty"
-        elif not all(ch.isalpha() or ch in allowed for ch in string) or not any(
-            ch.isalpha() for ch in string
-        ):
+        elif not all(ch.isalpha() or ch in allowed for ch in string) or not any(ch.isalpha() for ch in string):
             return False, f"{label} can only contain letters, spaces, ' and -"
         elif not min_length <= len(string) <= max_length:
             return (
@@ -62,16 +55,12 @@ class Actions:
         else:
             return True, ""
 
-    def address_validate(
-        self, string: str, label: str, min_length: int, max_length: int
-    ) -> tuple[bool, str]:
+    def address_validate(self, string: str, label: str, min_length: int, max_length: int) -> tuple[bool, str]:
         string = string.strip()
         allowed = " ,.-#'"
         if not string:
             return False, f"{label} cannot be empty"
-        elif not all(ch.isalnum() or ch in allowed for ch in string) or not any(
-            ch.isalpha() for ch in string
-        ):
+        elif not all(ch.isalnum() or ch in allowed for ch in string) or not any(ch.isalpha() for ch in string):
             return False, f"{label} can only contain letters, spaces, ' and -"
         elif not min_length <= len(string) <= max_length:
             return (
@@ -110,9 +99,7 @@ class Actions:
             return False, errormsg
         return True, ""
 
-    def edit_validate(
-        self, index: str, fname: str, lname: str, address: str, contactno: str
-    ):
+    def edit_validate(self, index: str, fname: str, lname: str, address: str, contactno: str):
         try:
             index_num = int(index)
         except ValueError:
