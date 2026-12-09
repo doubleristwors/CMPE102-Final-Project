@@ -105,9 +105,7 @@ EDITUSER_PATH = ROOT / "ascii/edituser.txt"
 
 
 def button_label(index: int, name: str) -> Button:
-    return Button(
-        f"[ansi_yellow bold]{index}:[/] {name.title()}", id="_".join(name.split(" "))
-    )
+    return Button(f"[ansi_yellow bold]{index}:[/] {name.title()}", id="_".join(name.split(" ")))
 
 
 class TableScreen(BaseScreen):
@@ -151,9 +149,7 @@ class TableScreen(BaseScreen):
     def refresh_views(self) -> None:
         self.build_table()
         selector = self.query_one("#index", Select)
-        selector.set_options(
-            [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)]
-        )
+        selector.set_options([(str(i), str(i)) for i in range(1, len(self.book.items) + 1)])
         selector.value = Select.NULL
         selector.disabled = not self.book.items
 
@@ -205,14 +201,10 @@ class TableScreen(BaseScreen):
                             yield QuietInput(placeholder="Ex. Doe", id="add_lname")
                         with Vertical():
                             yield Label("Address:")
-                            yield QuietInput(
-                                placeholder="Ex. 123 Maple St.", id="add_address"
-                            )
+                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="add_address")
                         with Vertical():
                             yield Label("Contact No.:")
-                            yield QuietInput(
-                                placeholder="Ex. 09758767328", id="add_contactno"
-                            )
+                            yield QuietInput(placeholder="Ex. 09758767328", id="add_contactno")
                 with Center():
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="add_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
@@ -221,17 +213,13 @@ class TableScreen(BaseScreen):
             with Container(id="edit_menu", classes="menu buttons submenu"):
                 # Title Ascii
                 title_text = EDITUSER_PATH.read_text(encoding="utf-8")
-
                 yield Static(f"[ansi_yellow]{title_text}[/]", id="title")
                 with Center():
                     with Horizontal(classes="user_inputs"):
                         with Vertical(id="index_picker"):
                             yield Label("Index:")
                             yield Select(
-                                [
-                                    (str(i), str(i))
-                                    for i in range(1, len(self.book.items) + 1)
-                                ],
+                                [(str(i), str(i)) for i in range(1, len(self.book.items) + 1)],
                                 prompt="Index",
                                 allow_blank=True,
                                 disabled=not self.book.items,
@@ -245,14 +233,10 @@ class TableScreen(BaseScreen):
                             yield QuietInput(placeholder="Ex. Doe", id="edit_lname")
                         with Vertical():
                             yield Label("Address:")
-                            yield QuietInput(
-                                placeholder="Ex. 123 Maple St.", id="edit_address"
-                            )
+                            yield QuietInput(placeholder="Ex. 123 Maple St.", id="edit_address")
                         with Vertical():
                             yield Label("Contact No.:")
-                            yield QuietInput(
-                                placeholder="Ex. 09758767328", id="edit_contactno"
-                            )
+                            yield QuietInput(placeholder="Ex. 09758767328", id="edit_contactno")
                 with Center():
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="edit_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
@@ -267,9 +251,7 @@ class TableScreen(BaseScreen):
         self.query_one("#edit_fname", QuietInput).value = person["fname"].title()
         self.query_one("#edit_lname", QuietInput).value = person["lname"].title()
         self.query_one("#edit_address", QuietInput).value = person["address"].title()
-        self.query_one("#edit_contactno", QuietInput).value = person[
-            "contactno"
-        ].title()
+        self.query_one("#edit_contactno", QuietInput).value = person["contactno"].title()
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
@@ -294,6 +276,8 @@ class TableScreen(BaseScreen):
             self.app.pop_screen()
 
         # Sub Menu submission Logic
+
+        # Add User submission
         if event.button.id == "add_submit":
             fname = self.query_one("#add_fname", QuietInput).value
             lname = self.query_one("#add_lname", QuietInput).value
@@ -312,7 +296,7 @@ class TableScreen(BaseScreen):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
             self.notify("User Added Succesfully!")
-
+        # Edit User submission
         if event.button.id == "edit_submit":
             index = self.query_one("#index", Select).value
             fname = self.query_one("#edit_fname", QuietInput).value
