@@ -77,15 +77,15 @@ Notifications report validation errors and successful changes.
 
 ## Current functionality
 
-| Assignment feature | Status in the current project |
-| --- | --- |
-| Add a contact | Implemented. The add form accepts a first name, last name, address, and contact number, validates them, and saves the new record. |
-| Edit a contact | Implemented. Select a row by its one-based index. Empty edit fields retain the existing value. The selected record is saved after submission. |
-| Delete a contact | Not implemented yet. A **Delete User** button is displayed, but it currently has no delete action. |
-| View contacts | Implemented through the table screen, opened using **Open Table**. |
-| Search contacts | Not implemented yet. The search input and field selector are displayed, but entering a query does not filter or search contacts. |
-| Exit | Implemented through the welcome screen's **Quit** button or the global **q** key binding. |
-| Maximum of 100 contacts | The add screen is blocked when the contact list has 100 or more records. |
+| Assignment feature      | Status in the current project                                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a contact           | Implemented. The add form accepts a first name, last name, address, and contact number, validates them, and saves the new record.             |
+| Edit a contact          | Implemented. Select a row by its one-based index. Empty edit fields retain the existing value. The selected record is saved after submission. |
+| Delete a contact        | Not implemented yet. A **Delete User** button is displayed, but it currently has no delete action.                                            |
+| View contacts           | Implemented through the table screen, opened using **Open Table**.                                                                            |
+| Search contacts         | Not implemented yet. The search input and field selector are displayed, but entering a query does not filter or search contacts.              |
+| Exit                    | Implemented through the welcome screen's **Quit** button or the global **q** key binding.                                                     |
+| Maximum of 100 contacts | The add screen is blocked when the contact list has 100 or more records.                                                                      |
 
 ### Input validation caveat
 
@@ -103,12 +103,12 @@ always meet the add-contact validation rules.
 
 The add-contact form applies these rules:
 
-| Field | Rules |
-| --- | --- |
-| First name | Required; 2–30 characters; letters, spaces, apostrophes, and hyphens only; must contain at least one letter. |
-| Last name | Required; 2–30 characters; letters, spaces, apostrophes, and hyphens only; must contain at least one letter. |
-| Address | Required; 3–100 characters; letters, numbers, spaces, commas, periods, hyphens, `#`, and apostrophes; must contain at least one letter. |
-| Contact number | Required; 11 digits. Spaces and hyphens are ignored when checking the digit count. |
+| Field          | Rules                                                                                                                                   |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| First name     | Required; 2–30 characters; letters, spaces, apostrophes, and hyphens only; must contain at least one letter.                            |
+| Last name      | Required; 2–30 characters; letters, spaces, apostrophes, and hyphens only; must contain at least one letter.                            |
+| Address        | Required; 3–100 characters; letters, numbers, spaces, commas, periods, hyphens, `#`, and apostrophes; must contain at least one letter. |
+| Contact number | Required; 11 digits. Spaces and hyphens are ignored when checking the digit count.                                                      |
 
 Leading and trailing whitespace is ignored during validation. An invalid
 submission displays an error notification and does not add a new contact.
@@ -144,9 +144,13 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 ├── requirements.txt        # Pinned Python dependencies
 ├── app/
 │   ├── __init__.py
+│   ├── constants.py        # Minumum Width & Height, Path to Root, etc.
 │   ├── logic.py            # Contact data, persistence, and validation logic
 │   └── screens.py          # Welcome screen, contact table, and forms
-├── ascii/                  # Text art and headings displayed in the UI
+│
+├── assets/
+│   └───ascii/              # Title, Labels, Art
+│
 ├── data/
 │   └── logbook.json        # Runtime address-book data (includes sample entries)
 └── base_code/              # Earlier assignment/reference implementation files
@@ -156,6 +160,9 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 
 - **`main.py`** creates the Textual application and its `Actions` address-book
   instance, then opens the welcome screen.
+- **`app/constants.py`** holds all of the constant variables used
+  throughout the app, such as ROOT path, DataTable padding
+  and margin, etc.
 - **`app/logic.py`** loads and saves the JSON list, adds and edits records,
   validates new contact fields, checks edit indexes, and enforces the 100-entry
   capacity before showing the add form.
