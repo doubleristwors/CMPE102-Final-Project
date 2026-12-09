@@ -58,8 +58,6 @@ Toast.-information {
 /* Main Menu CSS                              */
 /* ========================================== */
 
-
-
 .ascii_title {
   background: ansi_default;
   margin: -1 -1;
@@ -225,34 +223,24 @@ DataTable > .datatable--odd-row {
   text-overflow: ellipsis;
 }
 
-
 ContentSwitcher {
   height: 1fr;
 }
 
-/*Add Menu CSS*/ 
-
-
+/*Submenu CSS*/ 
 .menu > .ascii_title{
   padding: 1 0 2 0;
 }
 
-
-
-
 .user_inputs{
   height: auto;
   width: 95%;
+
 }
 
 .user_inputs Vertical{
   height: auto;
   width: 1fr;
-
-}
-
-#index_picker{
-  width: 20%
 }
 
 .user_inputs QuietInput{
@@ -261,22 +249,26 @@ ContentSwitcher {
   width: 100%;
 }
 
-#index > SelectCurrent {
+.index_select > SelectCurrent {
   margin: 0 1;
   border: round ansi_bright_black;
   width: 100%;
 }
 
-#index:focus > SelectCurrent {
+.index_select:focus > SelectCurrent {
   border: round ansi_cyan;
 }
 
-#index > SelectCurrent:hover {
+.index_select > SelectCurrent:hover {
   border: round ansi_cyan;
 }
 
 .user_inputs QuietInput:hover, QuietInput:focus{
   border: round ansi_cyan;
+}
+
+#del_index.index_select{
+  width: 20%
 }
 
 .submenu Button{
