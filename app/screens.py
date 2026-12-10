@@ -234,11 +234,11 @@ class TableScreen(BaseScreen):
                 with Container(id="search_bar"):
                     yield Label("Search for User?")
                     with Horizontal(classes="search_field"):
-                        yield Input(placeholder="test placeholder", id="search_input")
+                        yield Input(placeholder="Ex. John", id="search_input")
                         yield Select(
                             const.SEARCH_OPTIONS,
                             prompt="Search Option",
-                            allow_blank=True,
+                            allow_blank=False,
                             id="search_type",
                         )
                 with Horizontal(classes="buttons"):
@@ -344,8 +344,17 @@ class TableScreen(BaseScreen):
         self.query_one("#edit_contactno", QuietInput).value = person["contactno"].title()
 
     @on(Input.Changed, "#search_input")
-    def on_input_changed(self, event: Input.Changed) -> None:
-        query = event.value
+    def on_search_input_changed(self, event: Input.Changed) -> None:
+        self.refresh_table()
+
+    @on(Select.Changed, "#search_type")
+    def on_search_type_changed(self, event: Input.Changed) -> None:
+        self.refresh_table()
+
+    def refresh_table(self) -> None:
+        query = self.query_one("#search_input", Input).value
+        field = self.query_one("#search_type", Select).value
+        self.build_table(self.book.search_contacts(field, query))
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
@@ -387,9 +396,9 @@ class TableScreen(BaseScreen):
 
         # Add User submission
         if event.button.id == "add_submit":
-            fname = self.query_one("#add_fname", QuietInput).value
-            lname = self.query_one("#add_lname", QuietInput).value
-            address = self.query_one("#add_address", QuietInput).value
+            fname = self.query_one("#add_fname", QuietInput).value.lower()
+            lname = self.query_one("#add_lname", QuietInput).value.lower()
+            address = self.query_one("#add_address", QuietInput).value.lower()
             contactno = self.query_one("#add_contactno", QuietInput).value
 
             ok, msg = self.book.user_validate(fname, lname, address, contactno)
@@ -409,9 +418,9 @@ class TableScreen(BaseScreen):
         # Edit User submission
         if event.button.id == "edit_submit":
             index = self.query_one("#edit_index", Select).value
-            fname = self.query_one("#edit_fname", QuietInput).value
-            lname = self.query_one("#edit_lname", QuietInput).value
-            address = self.query_one("#edit_address", QuietInput).value
+            fname = self.query_one("#edit_fname", QuietInput).value.lower()
+            lname = self.query_one("#edit_lname", QuietInput).value.lower()
+            address = self.query_one("#edit_address", QuietInput).value.lower()
             contactno = self.query_one("#edit_contactno", QuietInput).value
             if not isinstance(index, str):
                 return
@@ -431,7 +440,7 @@ class TableScreen(BaseScreen):
             ):
                 self.query_one(f"#{field_id}", QuietInput).value = ""
             self.query_one(ContentSwitcher).current = "actions"
-            self.move_table_curosr(int(index))
+            self.move_table_curosr(int(index) - 1)
             self.notify("User Edited Succesfully!")
 
         # Delete User submission
