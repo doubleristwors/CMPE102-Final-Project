@@ -8,7 +8,11 @@ from app.logic import Actions
 class AddressBook(App):
     CSS_PATH = "style.tcss"
     NOTIFICATION_TIMEOUT = 2
-    BINDINGS = [Binding(key="q", action="quit", description="Quit the app")]
+    BINDINGS = [
+        Binding(key="q", action="quit", description="Quit the app"),
+        Binding(key="up", action="focus_previous", description="Up"),
+        Binding(key="down", action="focus_next", description="Down"),
+    ]
 
     def __init__(self, **kwargs):
         super().__init__(ansi_color=True, **kwargs)
