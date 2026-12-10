@@ -47,7 +47,7 @@ class Actions:
     def search_contacts(self, field, query):
         results = []
         query = query.strip().lower()
-        for index, person in enumerate(self.items):
+        for index, person in enumerate(self.items, start=1):
             if query in person[field]:
                 results.append((index, person))
         return results
