@@ -132,6 +132,12 @@ class TableScreen(BaseScreen):
     """
 
     def on_mount(self) -> None:
+        """Configure the table's look, then build it once the layout is ready.
+
+        Turns on zebra stripes and row-based selection. The build is
+        scheduled with ``call_after_refresh`` so the screen has a real width
+        by the time the column sizes are calculated.
+        """
         table = self.query_one(DataTable)
         table.zebra_stripes = True
         table.cursor_type = "row"
@@ -139,6 +145,14 @@ class TableScreen(BaseScreen):
         self.log(self.query_one("#search_type").tree)
 
     def build_table(self) -> None:
+        """Redraw the whole table from ``self.book.items``.
+
+        Clears the table, sizes the columns from the current screen width
+        using ``const.WEIGHTS`` (the last column absorbs any rounding
+        leftover), and adds one numbered row per contact. The cursor is put
+        back on the row that was selected before, or on the last row if that
+        row no longer exists.
+        """
         table = self.query_one(DataTable)
         cursor = table.cursor_coordinate  # remember the selection
 
@@ -167,6 +181,12 @@ class TableScreen(BaseScreen):
             )
 
     def refresh_views(self) -> None:
+        """Sync the table and the index dropdowns with the current contacts.
+
+        Rebuilds the table, then resets the Edit and Delete index selectors
+        so they list 1 to N for the current number of contacts. Their
+        selection is cleared, and they are disabled when the book is empty.
+        """
         self.build_table()
         for id in ("edit_index", "del_index"):
             selector = self.query_one(f"#{id}", Select)
@@ -175,15 +195,28 @@ class TableScreen(BaseScreen):
             selector.disabled = not self.book.items
 
     def on_resize(self, event: events.Resize) -> None:
+        """Rebuild the table when the terminal is resized so columns still fit."""
+
         self.build_table()
 
     def move_table_curosr(self, pos: int):
+        """Move the table cursor to the row at index ``pos``.
+
+        A negative ``pos`` counts from the end, so ``-1`` is the last row.
+        """
+
         grid = self.query_one(DataTable)
         if pos < 0:
             pos = grid.row_count + pos
         grid.move_cursor(row=pos)
 
     def compose(self) -> ComposeResult:
+        """Build the screen's widgets.
+
+        Yields the contact table, then a ``ContentSwitcher`` holding four
+        panels: ``actions`` (search bar and main buttons), ``add_menu``,
+        ``edit_menu``, and ``delete_menu``.
+        """
         yield Header()
         yield Footer()
         yield Static(id="warning")
@@ -287,8 +320,16 @@ class TableScreen(BaseScreen):
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="delete_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
-    @on(Select.Changed, "#edit_index")
+    @on(Select.Changed, "#edit_index, #del_index")
     def fill_inputs(self, event: Select.Changed) -> None:
+        """Pre-fill the Edit form with the chosen contact's current details.
+
+        Runs when an index is picked in the Edit panel. Also moves the table
+        cursor to that contact. Does nothing if the selection was cleared.
+
+        Delete form also uses this even without input fields
+        for the sake of reloading its index list
+        """
         if not isinstance(event.value, str):
             return
         chosen = int(event.value) - 1
@@ -302,6 +343,14 @@ class TableScreen(BaseScreen):
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
+        """Handle every button press on this screen.
+
+        Menu buttons (Add, Edit, Delete, Back) switch panels, after checking
+        that the action is possible, for example that the book isn't full or
+        empty. Submit buttons validate the input through ``self.book``, apply
+        the change, save, refresh the views, and return to the actions panel.
+        Invalid input shows an error notification and changes nothing.
+        """
         # Menu buttons logic, Add, Edit, Delete, Back
         if event.button.id == "add_user":
             ok, msg = self.book.list_validate()
