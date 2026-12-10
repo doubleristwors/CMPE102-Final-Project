@@ -144,7 +144,7 @@ class TableScreen(BaseScreen):
         self.call_after_refresh(self.build_table)
         self.log(self.query_one("#search_type").tree)
 
-    def build_table(self) -> None:
+    def build_table(self, results=None) -> None:
         """Redraw the whole table from ``self.book.items``.
 
         Clears the table, sizes the columns from the current screen width
@@ -155,8 +155,10 @@ class TableScreen(BaseScreen):
         """
         table = self.query_one(DataTable)
         cursor = table.cursor_coordinate  # remember the selection
-
         table.clear(columns=True)
+
+        if results is None:
+            results = list(enumerate(self.book.items))
 
         usable = max(self.size.width - const.OVERHEAD, len(const.LABELS) * 10)
         widths = [int(usable * w) for w in const.WEIGHTS]
@@ -165,7 +167,7 @@ class TableScreen(BaseScreen):
         for label, width in zip(const.LABELS, widths):
             table.add_column(label, width=width)
 
-        for n, item in enumerate(self.book.items, start=1):
+        for n, item in results:
             table.add_row(
                 item["fname"].title(),
                 item["lname"].title(),
@@ -340,6 +342,10 @@ class TableScreen(BaseScreen):
         self.query_one("#edit_lname", QuietInput).value = person["lname"].title()
         self.query_one("#edit_address", QuietInput).value = person["address"].title()
         self.query_one("#edit_contactno", QuietInput).value = person["contactno"].title()
+
+    @on(Input.Changed, "#search_input")
+    def on_input_changed(self, event: Input.Changed) -> None:
+        query = event.value
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
