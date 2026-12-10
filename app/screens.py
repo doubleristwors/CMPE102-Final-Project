@@ -22,6 +22,7 @@ from textual.widgets import (
 )
 
 
+# ---- UI helpers ----
 def load_art(art_id):
     """Uses an ID to get the file for the ascii art,
     ex: id = title -> const.ASCII_DIR / title.txt"""
@@ -48,6 +49,7 @@ def button_label(index: int, button_label: str, default_id=None) -> Button:
     return Button(f"[ansi_yellow bold]{index}:[/] {button_label.title()}", id="_".join(default_id.split(" ")))
 
 
+# ---- Screen classes ----
 class BaseScreen(Screen):
     """Base class for every screen in the app.
 
@@ -140,94 +142,6 @@ class TableScreen(BaseScreen):
 
     The "Back" button on the actions panel returns to ``MenuScreen``.
     """
-
-    def on_mount(self) -> None:
-        """Configure the table's look, then build it once the layout is ready.
-
-        Turns on zebra stripes and row-based selection. The build is
-        scheduled with ``call_after_refresh`` so the screen has a real width
-        by the time the column sizes are calculated.
-        """
-        table = self.query_one(DataTable)
-        table.zebra_stripes = True
-        table.cursor_type = "row"
-        self.call_after_refresh(self.build_table)
-        self.log(self.query_one("#search_type").tree)
-
-    def build_table(self, results=None) -> None:
-        """Redraw the whole table from ``self.book.items``.
-
-        Clears the table, sizes the columns from the current screen width
-        using ``const.WEIGHTS`` (the last column absorbs any rounding
-        leftover), and adds one numbered row per contact. The cursor is put
-        back on the row that was selected before, or on the last row if that
-        row no longer exists.
-        """
-        table = self.query_one(DataTable)
-        cursor = table.cursor_coordinate  # remember the selection
-        table.clear(columns=True)
-
-        if results is None:
-            results = list(enumerate(self.book.items, start=1))
-
-        usable = max(self.size.width - const.OVERHEAD, len(const.LABELS) * 10)
-        widths = [int(usable * w) for w in const.WEIGHTS]
-        widths.append(usable - sum(widths))  # last column absorbs rounding
-
-        for label, width in zip(const.LABELS, widths):
-            table.add_column(label, width=width)
-
-        for n, item in results:
-            table.add_row(
-                item["fname"].title(),
-                item["lname"].title(),
-                item["address"].title(),
-                item["contactno"],
-                label=str(n),
-            )
-
-        if table.row_count:
-            table.move_cursor(
-                row=min(cursor.row, table.row_count - 1),
-                column=cursor.column,
-            )
-
-    def refresh_views(self) -> None:
-        """Sync the table and the index dropdowns with the current contacts.
-
-        Rebuilds the table, then resets the Edit and Delete index selectors
-        so they list 1 to N for the current number of contacts. Their
-        selection is cleared, and they are disabled when the book is empty.
-        """
-        self.build_table()
-        for id in ("edit_index", "del_index"):
-            selector = self.query_one(f"#{id}", Select)
-            selector.set_options([(str(i), str(i)) for i in range(1, len(self.book.items) + 1)])
-            selector.value = Select.NULL
-            selector.disabled = not self.book.items
-
-    def on_resize(self, event: events.Resize) -> None:
-        """Rebuild the table when the terminal is resized so columns still fit."""
-
-        self.build_table()
-
-    def action_unfocus(self) -> None:
-        tables = self.query(DataTable)
-        if tables:
-            tables.first().focus()
-        else:
-            self.set_focus(None)
-
-    def move_table_curosr(self, pos: int):
-        """Move the table cursor to the row at index ``pos``.
-
-        A negative ``pos`` counts from the end, so ``-1`` is the last row.
-        """
-
-        grid = self.query_one(DataTable)
-        if pos < 0:
-            pos = grid.row_count + pos
-        grid.move_cursor(row=pos)
 
     def compose(self) -> ComposeResult:
         """Build the screen's widgets.
@@ -339,6 +253,102 @@ class TableScreen(BaseScreen):
                     yield Button("[ansi_yellow bold]1:[/] Submit", id="delete_submit")
                     yield Button("[ansi_yellow bold]2:[/] Back", id="sub_back")
 
+    def on_mount(self) -> None:
+        """Configure the table's look, then build it once the layout is ready.
+
+        Turns on zebra stripes and row-based selection. The build is
+        scheduled with ``call_after_refresh`` so the screen has a real width
+        by the time the column sizes are calculated.
+        """
+        table = self.query_one(DataTable)
+        table.zebra_stripes = True
+        table.cursor_type = "row"
+        self.call_after_refresh(self.build_table)
+        self.log(self.query_one("#search_type").tree)
+
+    # ---- Table helpers ----
+    def move_table_curosr(self, pos: int):
+        """Move the table cursor to the row at index ``pos``.
+
+        A negative ``pos`` counts from the end, so ``-1`` is the last row.
+        """
+
+        grid = self.query_one(DataTable)
+        if pos < 0:
+            pos = grid.row_count + pos
+        grid.move_cursor(row=pos)
+
+    def build_table(self, results=None) -> None:
+        """Redraw the whole table from ``self.book.items``.
+
+        Clears the table, sizes the columns from the current screen width
+        using ``const.WEIGHTS`` (the last column absorbs any rounding
+        leftover), and adds one numbered row per contact. The cursor is put
+        back on the row that was selected before, or on the last row if that
+        row no longer exists.
+        """
+        table = self.query_one(DataTable)
+        cursor = table.cursor_coordinate  # remember the selection
+        table.clear(columns=True)
+
+        if results is None:
+            results = list(enumerate(self.book.items, start=1))
+
+        usable = max(self.size.width - const.OVERHEAD, len(const.LABELS) * 10)
+        widths = [int(usable * w) for w in const.WEIGHTS]
+        widths.append(usable - sum(widths))  # last column absorbs rounding
+
+        for label, width in zip(const.LABELS, widths):
+            table.add_column(label, width=width)
+
+        for n, item in results:
+            table.add_row(
+                item["fname"].title(),
+                item["lname"].title(),
+                item["address"].title(),
+                item["contactno"],
+                label=str(n),
+            )
+
+        if table.row_count:
+            table.move_cursor(
+                row=min(cursor.row, table.row_count - 1),
+                column=cursor.column,
+            )
+
+    def refresh_views(self) -> None:
+        """Sync the table and the index dropdowns with the current contacts.
+
+        Rebuilds the table, then resets the Edit and Delete index selectors
+        so they list 1 to N for the current number of contacts. Their
+        selection is cleared, and they are disabled when the book is empty.
+        """
+        self.build_table()
+        for id in ("edit_index", "del_index"):
+            selector = self.query_one(f"#{id}", Select)
+            selector.set_options([(str(i), str(i)) for i in range(1, len(self.book.items) + 1)])
+            selector.value = Select.NULL
+            selector.disabled = not self.book.items
+
+    # ---- Search helpers ----
+    def refresh_table(self) -> None:
+        query = self.query_one("#search_input", Input).value
+        field = self.query_one("#search_type", Select).value
+        self.build_table(self.book.search_contacts(field, query))
+
+    # ---- Event handlers ----
+    def on_resize(self, event: events.Resize) -> None:
+        """Rebuild the table when the terminal is resized so columns still fit."""
+
+        self.build_table()
+
+    def action_unfocus(self) -> None:
+        tables = self.query(DataTable)
+        if tables:
+            tables.first().focus()
+        else:
+            self.set_focus(None)
+
     @on(Select.Changed, "#edit_index, #del_index")
     def fill_inputs(self, event: Select.Changed) -> None:
         """Pre-fill the Edit form with the chosen contact's current details.
@@ -367,11 +377,6 @@ class TableScreen(BaseScreen):
     @on(Select.Changed, "#search_type")
     def on_search_type_changed(self, event: Input.Changed) -> None:
         self.refresh_table()
-
-    def refresh_table(self) -> None:
-        query = self.query_one("#search_input", Input).value
-        field = self.query_one("#search_type", Select).value
-        self.build_table(self.book.search_contacts(field, query))
 
     # Button Logic
     def on_button_pressed(self, event: Button.Pressed) -> None:
