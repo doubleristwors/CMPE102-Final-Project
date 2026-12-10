@@ -64,13 +64,25 @@ class BaseScreen(Screen):
     """
 
     BINDINGS = [
-        Binding(key="up", action="app.focus_previous", description="Up"),
-        Binding(key="down", action="app.focus_next", description="Down"),
-        Binding(key="left", action="app.focus_previous", description="Left"),
-        Binding(key="right", action="app.focus_next", description="Right"),
+        Binding(key="up", action="go_up", description="Up"),
+        Binding(key="down", action="go_down", description="Down"),
+        Binding(key="left", action="go_left", description="Left"),
+        Binding(key="right", action="go_right", description="Right"),
         Binding(key="tab", action="app.focus_next", description="Next", key_display="Tab"),
         Binding(key="escape", action="unfocus", description="Unfocus", priority=True),
     ]
+
+    def action_go_up(self) -> None:
+        self.focus_previous()
+
+    def action_go_down(self) -> None:
+        self.focus_next()
+
+    def action_go_left(self) -> None:
+        self.focus_previous()
+
+    def action_go_right(self) -> None:
+        self.focus_next()
 
     @property
     def book(self) -> Actions:
