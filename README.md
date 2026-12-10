@@ -5,15 +5,10 @@ project was created for a CMPE 102 final project and follows the original
 assignment requirements: store up to 100 contacts, validate user input, and
 provide contact-management actions.
 
-> **Project status:** All six assignment features are working: add, edit, delete,
-> view, search, and exit, along with field validation on both add and edit and
-> JSON persistence. One assignment detail is still missing: when a search finds
-> nothing, the table simply goes empty instead of showing a "doesn't exist"
-> notification. See [Current functionality](#current-functionality) for details.
-
 ## Contents
-
+- [Download](#download)
 - [Requirements](#requirements)
+- [Building from Source](#building-from-source)
 - [Getting started](#getting-started)
 - [Using the application](#using-the-application)
 - [Current functionality](#current-functionality)
@@ -22,6 +17,27 @@ provide contact-management actions.
 - [Project layout](#project-layout)
 - [Development notes](#development-notes)
 - [Original assignment](#original-assignment)
+
+## Download
+
+Want to use the application without setting up a Python environment?
+
+Download the latest prebuilt Windows executable from the [Releases](https://github.com/doubleristwors/CMPE102-Final-Project/releases) page.
+
+### Installation
+
+1. Download `AddressBook-Windows-x64.zip` from the latest release.
+2. Extract the ZIP archive.
+3. Open the extracted `AddressBook` folder.
+4. Run `AddressBook.exe`.
+
+**Requirements:**
+- Windows 10/11 (64-bit).
+- A terminal that supports Textual's interactive interface.
+
+Python does not need to be installed when using the prebuilt executable.
+
+The application runs in a terminal window, which is required for its TUI.
 
 ## Requirements
 
@@ -32,34 +48,73 @@ The application uses [Textual](https://textual.textualize.io/) to render its
 terminal interface. The repository's `requirements.txt` pins Textual and its
 dependencies.
 
-## Getting started
+## Building from Source
 
-From the project directory, create and activate a virtual environment, then
-install the listed dependencies:
+Prefer to run or modify the application yourself? You can clone the repository and build your own executable.
+
+### Requirements
+
+- Python 3.14 or later.
+- Git.
+- A terminal that supports Textual.
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/doubleristwors/CMPE102-Final-Project.git
+cd CMPE102-Final-Project
+```
+
+### 2. Create a virtual environment
 
 ```powershell
 py -m venv .venv
+```
+
+Activate it:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-Run the application with:
+### 4. Run the application
 
 ```powershell
 python main.py
 ```
 
-If PowerShell prevents activation of the virtual environment, run the app using
-its interpreter directly:
+### 5. Build the Windows executable (Optional)
+
+To package the application into a standalone Windows executable, install PyInstaller:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
+python -m pip install pyinstaller
 ```
 
-The UI is designed for a terminal at least **100 columns wide and 40 rows
-high**. A warning is shown when the window is smaller.
+Run the provided build script:
 
+```powershell
+.\build.bat
+```
+
+Once the build completes, the packaged application will be available in:
+
+```text
+dist/
+└── AddressBook/
+    ├── AddressBook.exe
+    └── _internal/
+```
+
+Run `AddressBook.exe` to launch the packaged application.
+
+**Note:** The `dist/` directory contains the finished application, while `build/` contains intermediate PyInstaller files. Neither directory needs to be committed to the repository.
 ## Using the application
 
 1. Start the app with `python main.py`.
@@ -157,22 +212,26 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 ## Project layout
 
 ```text
-.
-├── main.py                 # Application entry point and top-level Textual app
-├── style.tcss              # Textual styles for screens, tables, and controls
-├── requirements.txt        # Pinned Python dependencies
+CMPE102-Final-Project/
 ├── app/
 │   ├── __init__.py
-│   ├── constants.py        # Paths, minimum terminal size, table sizing, search options
-│   ├── logic.py            # Contact data, persistence, and validation logic
-│   └── screens.py          # Welcome screen, contact table, and forms
+│   ├── constants.py
+│   ├── logic.py
+│   └── screens.py
 │
 ├── assets/
-│   └── ascii/              # Title, labels, art
+│   └── ascii/
 │
 ├── data/
-│   └── logbook.json        # Created on first save
-└── base_code/              # Earlier assignment/reference implementation files
+│   └── logbook.json
+│
+├── main.py
+├── style.tcss
+├── requirements.txt
+├── AddressBook.spec
+├── build.bat
+├── README.md
+└── .gitignore
 ```
 
 ### Main components
