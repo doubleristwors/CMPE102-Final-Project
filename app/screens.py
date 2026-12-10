@@ -8,6 +8,7 @@ from textual import events, on
 from textual.screen import Screen
 from textual.app import ComposeResult
 from textual.containers import Container, Center, Horizontal, Vertical
+from textual.binding import Binding
 from textual.widgets import (
     Button,
     Footer,
@@ -59,6 +60,15 @@ class BaseScreen(Screen):
     is shown in the ``#warning`` widget. Each subclass must include a
     ``Static(id="warning")`` in its ``compose()`` for this to work.
     """
+
+    BINDINGS = [
+        Binding(key="up", action="focus_previous", description="Up"),
+        Binding(key="down", action="focus_next", description="Down"),
+        Binding(key="left", action="focus_previous", description="Left"),
+        Binding(key="right", action="focus_next", description="Right"),
+        Binding(key="tab", action="focus_next", description="Next", key_display="Tab"),
+        Binding(key="escape", action="unfocus", description="Unfocus", priority=True),
+    ]
 
     @property
     def book(self) -> Actions:
@@ -200,6 +210,13 @@ class TableScreen(BaseScreen):
         """Rebuild the table when the terminal is resized so columns still fit."""
 
         self.build_table()
+
+    def action_unfocus(self) -> None:
+        tables = self.query(DataTable)
+        if tables:
+            tables.first().focus()
+        else:
+            self.set_focus(None)
 
     def move_table_curosr(self, pos: int):
         """Move the table cursor to the row at index ``pos``.
