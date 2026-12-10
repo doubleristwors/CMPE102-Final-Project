@@ -35,5 +35,9 @@ desktop.ini
 # Logs
 *.log
 
-# Test 
-logbook.json
+
+# Release archives
+*.zip
+
+# User data
+data/logbook.json
