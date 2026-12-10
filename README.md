@@ -67,10 +67,13 @@ high**. A warning is shown when the window is smaller.
 3. Review the contacts in the table. The table displays each contact's first
    name, last name, address, and contact number; row numbers are used to select
    records for editing.
-4. Choose **Add User** to enter a contact, or **Edit User** to select a
-   contact and update its fields.
-5. Select **Back** to return to the welcome screen.
-6. Select **Quit** or press **q** to close the application.
+4. Choose **Add User** to enter a contact
+5. Choose **Edit User** to select a contact and update its fields.
+6. Choose **Delete User** to select a
+   contact and delete the contact.
+7. Type a search query and select which field to search from (First Name, Last Name, Address, Contact Number).
+8. Select **Back** to return to the welcome screen.
+9. Select **Quit** or press **q** to close the application.
 
 Successful additions and edits are saved immediately to the JSON data file.
 Notifications report validation errors and successful changes.
