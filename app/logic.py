@@ -39,7 +39,7 @@ class Actions:
 
     def delete(self, index: str):
         try:
-            index_num = int(index)
+            index_num = int(index) - 1
         except ValueError:
             return False, "Index must be a number"
         self.items.pop(index_num)
