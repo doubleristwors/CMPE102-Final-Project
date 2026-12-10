@@ -64,11 +64,11 @@ class BaseScreen(Screen):
     """
 
     BINDINGS = [
-        Binding(key="up", action="focus_previous", description="Up"),
-        Binding(key="down", action="focus_next", description="Down"),
-        Binding(key="left", action="focus_previous", description="Left"),
-        Binding(key="right", action="focus_next", description="Right"),
-        Binding(key="tab", action="focus_next", description="Next", key_display="Tab"),
+        Binding(key="up", action="app.focus_previous", description="Up"),
+        Binding(key="down", action="app.focus_next", description="Down"),
+        Binding(key="left", action="app.focus_previous", description="Left"),
+        Binding(key="right", action="app.focus_next", description="Right"),
+        Binding(key="tab", action="app.focus_next", description="Next", key_display="Tab"),
         Binding(key="escape", action="unfocus", description="Unfocus", priority=True),
     ]
 
