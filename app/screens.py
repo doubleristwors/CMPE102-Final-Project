@@ -158,7 +158,7 @@ class TableScreen(BaseScreen):
         table.clear(columns=True)
 
         if results is None:
-            results = list(enumerate(self.book.items))
+            results = list(enumerate(self.book.items, start=1))
 
         usable = max(self.size.width - const.OVERHEAD, len(const.LABELS) * 10)
         widths = [int(usable * w) for w in const.WEIGHTS]
