@@ -50,7 +50,7 @@ def button_label(index: int, button_label: str, default_id=None) -> Button:
 class BaseScreen(Screen):
     @property
     def book(self) -> Actions:
-        return cast(AddressBook, self.app).book
+        return cast("AddressBook", self.app).book
 
     def on_resize(self, event: events.Resize) -> None:
         w, h = event.size
@@ -76,7 +76,8 @@ class QuietInput(Input):
 
 
 class MenuScreen(BaseScreen):
-    """ """
+    """Builds off of BaseScreen, Main Menu and has 2 buttons.
+    button 1 is to open the table screen and button 2 is to quit the app"""
 
     def compose(self) -> ComposeResult:
         yield Static(id="warning")
@@ -101,8 +102,6 @@ class MenuScreen(BaseScreen):
 
 
 class TableScreen(BaseScreen):
-    items: list = []
-
     def on_mount(self) -> None:
         table = self.query_one(DataTable)
         table.zebra_stripes = True
