@@ -44,6 +44,14 @@ class Actions:
             return False, "Index must be a number"
         self.items.pop(index_num)
 
+    def search_contacts(self, field, query):
+        results = []
+        query = query.strip().lower()
+        for index, person in enumerate(self.items):
+            if query in person[field]:
+                results.append((index, person))
+        return results
+
     def name_validate(self, string, label, min_length, max_length) -> tuple[bool, str]:
         string = string.strip()
         allowed = " '-"
