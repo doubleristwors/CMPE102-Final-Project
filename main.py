@@ -6,7 +6,7 @@ from app.logic import Actions
 
 
 class AddressBook(App):
-    CSS_PATH = "style.tcss"
+    CSS_PATH = str(const.ROOT / "style.tcss")
     NOTIFICATION_TIMEOUT = 2
     BINDINGS = [
         Binding(key="q", action="quit", description="Quit the app"),
