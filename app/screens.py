@@ -48,6 +48,18 @@ def button_label(index: int, button_label: str, default_id=None) -> Button:
 
 
 class BaseScreen(Screen):
+    """Base class for every screen in the app.
+
+    Gives each screen access to the shared address book through
+    ``self.book`` and checks that the terminal is big enough to
+    display the widgets correctly.
+
+    If the terminal is smaller than ``const.MIN_W`` x ``const.MIN_H``,
+    the screen gets the ``too-small`` CSS class and a warning message
+    is shown in the ``#warning`` widget. Each subclass must include a
+    ``Static(id="warning")`` in its ``compose()`` for this to work.
+    """
+
     @property
     def book(self) -> Actions:
         return cast("AddressBook", self.app).book
@@ -76,8 +88,12 @@ class QuietInput(Input):
 
 
 class MenuScreen(BaseScreen):
-    """Builds off of BaseScreen, Main Menu and has 2 buttons.
-    button 1 is to open the table screen and button 2 is to quit the app"""
+    """Main menu shown when the app starts.
+
+    Displays the title and ASCII art with two buttons: "Open Table",
+    which pushes ``TableScreen`` onto the screen stack, and "Quit",
+    which closes the app.
+    """
 
     def compose(self) -> ComposeResult:
         yield Static(id="warning")
@@ -102,6 +118,19 @@ class MenuScreen(BaseScreen):
 
 
 class TableScreen(BaseScreen):
+    """Screen for viewing and managing the contacts in the address book.
+
+    Shows every contact in a ``DataTable`` and uses a ``ContentSwitcher``
+    to swap the area below it between four panels: the main actions
+    menu, "Add", "Edit", and "Delete". Add, edit, and delete inputs are
+    validated through ``self.book`` before anything changes, and the
+    contacts are saved and the table is rebuilt after every successful
+    change. The table also rebuilds when the terminal is resized so the
+    column widths fit.
+
+    The "Back" button on the actions panel returns to ``MenuScreen``.
+    """
+
     def on_mount(self) -> None:
         table = self.query_one(DataTable)
         table.zebra_stripes = True
