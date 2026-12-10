@@ -1,15 +1,15 @@
 # Address Book
 
 A Python terminal user interface (TUI) for managing a small address book. This
-project was created for a CMPE 102 final project and is being developed toward
-the original assignment requirements: store up to 100 contacts, validate user
-input, and provide contact-management actions.
+project was created for a CMPE 102 final project and follows the original
+assignment requirements: store up to 100 contacts, validate user input, and
+provide contact-management actions.
 
-> **Project status:** The Textual interface, contact listing, add/edit/delete flows,
-> field validation for new contacts, and JSON persistence are implemented.
-> Search is not yet functional, even though related controls appear
-> in the interface. See [Current functionality](#current-functionality) for
-> details.
+> **Project status:** All six assignment features are working: add, edit, delete,
+> view, search, and exit, along with field validation on both add and edit and
+> JSON persistence. One assignment detail is still missing: when a search finds
+> nothing, the table simply goes empty instead of showing a "doesn't exist"
+> notification. See [Current functionality](#current-functionality) for details.
 
 ## Contents
 
@@ -25,7 +25,7 @@ input, and provide contact-management actions.
 
 ## Requirements
 
-- Python 3.9 or later
+- Python 3.14 or later (developed and tested on 3.14.7)
 - A terminal that supports Textual's interactive interface
 
 The application uses [Textual](https://textual.textualize.io/) to render its
@@ -64,47 +64,59 @@ high**. A warning is shown when the window is smaller.
 
 1. Start the app with `python main.py`.
 2. Select **Open Table** from the welcome screen.
-3. Review the contacts in the table. The table displays each contact's first
-   name, last name, address, and contact number; row numbers are used to select
-   records for editing.
-4. Choose **Add User** to enter a contact
-5. Choose **Edit User** to select a contact and update its fields.
-6. Choose **Delete User** to select a
-   contact and delete the contact.
-7. Type a search query and select which field to search from (First Name, Last Name, Address, Contact Number).
-8. Select **Back** to return to the welcome screen.
+3. Review the contacts in the table. Each row shows the contact's first name,
+   last name, address, and contact number. The number to the left of each row is
+   its **entry number**, which is what the Edit and Delete screens use.
+4. To **search**, type in the search box and choose a field (First Name, Last
+   Name, Address, or Contact No.) from the dropdown beside it. The table filters
+   as you type, matching any part of the field regardless of upper or lower
+   case. Clear the box to show every contact again. Rows keep their original
+   entry numbers while filtered.
+5. Choose **Add User**, fill in the four fields, and select **Submit**.
+6. Choose **Edit User**, pick an entry number from the **Index** dropdown (the
+   form fills in that contact's current details), change what you need, and
+   select **Submit**.
+7. Choose **Delete User**, pick an entry number from the **Index** dropdown, and
+   select **Submit**. All later entries move forward by one.
+8. Select **Back** to return to the previous screen.
 9. Select **Quit** or press **q** to close the application.
 
-Successful additions and edits are saved immediately to the JSON data file.
+**Navigation tips:** the arrow keys and **Tab** move between widgets, and **Esc**
+moves focus back to the table. Pressing **Enter** inside a form field does not
+submit the form; use the **Submit** button.
+
+Additions, edits, and deletions are saved immediately to the JSON data file.
 Notifications report validation errors and successful changes.
 
 ## Current functionality
 
-| Assignment feature      | Status in the current project                                                                                                                 |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Add a contact           | Implemented. The add form accepts a first name, last name, address, and contact number, validates them, and saves the new record.             |
-| Edit a contact          | Implemented. Select a row by its one-based index. Empty edit fields retain the existing value. The selected record is saved after submission. |
-| Delete a contact        | Not implemented yet. A **Delete User** button is displayed, but it currently has no delete action.                                            |
-| View contacts           | Implemented through the table screen, opened using **Open Table**.                                                                            |
-| Search contacts         | Not implemented yet. The search input and field selector are displayed, but entering a query does not filter or search contacts.              |
-| Exit                    | Implemented through the welcome screen's **Quit** button or the global **q** key binding.                                                     |
-| Maximum of 100 contacts | The add screen is blocked when the contact list has 100 or more records.                                                                      |
+| Assignment feature      | Status in the current project                                                                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Add a contact           | Implemented. The add form accepts a first name, last name, address, and contact number, validates them, and saves the new record.                                                                                              |
+| Edit a contact          | Implemented. The entry number is chosen from a dropdown (so an invalid number can't be entered), the form is pre-filled, and all four fields are validated with the same rules as Add before saving.                           |
+| Delete a contact        | Implemented. The entry number is chosen from a dropdown. The record is removed, later entries move forward, and the change is saved. There is no confirmation prompt.                                                          |
+| View contacts           | Implemented through the table screen, opened using **Open Table**.                                                                                                                                                             |
+| Search contacts         | Mostly implemented. Search by first name, last name, address, or contact number; the table filters live as you type. **Missing:** when nothing matches, the table is empty but no "entry doesn't exist" notification is shown. |
+| Exit                    | Implemented through the welcome screen's **Quit** button or the global **q** key binding.                                                                                                                                      |
+| Maximum of 100 contacts | The **Add User** button is blocked, with an error notification, once the contact list has 100 records.                                                                                                                         |
 
-### Input validation caveat
+### Behavior notes
 
-New contacts are validated before they are added. For edits, the selected
-record index is checked, but the replacement field values are not currently
-passed through the add-contact validators. Empty edit values mean “keep the
-existing value”; non-empty values are accepted as entered. Contact-number
-formatting is also validated after removing spaces and hyphens, while the
-entered string itself is what is stored.
-
-These are current implementation details, not guarantees that edited records
-always meet the add-contact validation rules.
+- Names and addresses are converted to lowercase when stored and shown in Title
+  Case in the table. This is what makes search case-insensitive.
+- After an add, edit, or delete, the table redraws with **all** contacts even if
+  text is still in the search box. Retype in the box or change the search field
+  to apply the filter again.
+- Contact numbers are validated after removing spaces and hyphens, but the
+  number is stored exactly as typed. A number saved as `0912 345 6789` must be
+  searched with the same spacing to match.
+- Values are stored as typed apart from the lowercase conversion, so leading or
+  trailing spaces are kept even though validation ignores them.
+- Duplicate contacts are allowed.
 
 ## Validation rules
 
-The add-contact form applies these rules:
+The add and edit forms apply the same rules:
 
 | Field          | Rules                                                                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -114,27 +126,31 @@ The add-contact form applies these rules:
 | Contact number | Required; 11 digits. Spaces and hyphens are ignored when checking the digit count.                                                      |
 
 Leading and trailing whitespace is ignored during validation. An invalid
-submission displays an error notification and does not add a new contact.
+submission displays an error notification and does not change any contact.
+Because every field is validated on edit, an edit field cannot be left empty.
+
+Entry numbers for Edit and Delete are picked from dropdowns that only list the
+numbers that exist, so out-of-range or non-numeric entry numbers can't be
+submitted. `logic.py` also re-checks the index as a second safeguard.
 
 ## Data storage
 
-Contact records are stored in [`data/logbook.json`](data/logbook.json) as a JSON
-array. Each record has this shape:
+Contact records are stored in `data/logbook.json` as a JSON array. Each record
+has this shape:
 
 ```json
 {
-  "fname": "Jane",
-  "lname": "Doe",
-  "address": "123 Maple St.",
+  "fname": "jane",
+  "lname": "doe",
+  "address": "123 maple st.",
   "contactno": "09123456789"
 }
 ```
 
-The application loads this file when it starts and writes updates after an
-addition or edit. The repository currently includes sample contact data in
-this file. If the file is missing or contains invalid JSON, the current loader
-starts with an empty contact list; saving creates the parent directory if
-needed.
+The application loads this file when it starts and writes updates after every
+add, edit, or delete. The file is created on the first save (the `data/` folder
+is created if needed). If the file is missing or contains invalid JSON, the
+loader starts with an empty contact list.
 
 Contact numbers are stored as strings so leading zeroes are preserved.
 
@@ -147,15 +163,15 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 ├── requirements.txt        # Pinned Python dependencies
 ├── app/
 │   ├── __init__.py
-│   ├── constants.py        # Minumum Width & Height, Path to Root, etc.
+│   ├── constants.py        # Paths, minimum terminal size, table sizing, search options
 │   ├── logic.py            # Contact data, persistence, and validation logic
 │   └── screens.py          # Welcome screen, contact table, and forms
 │
 ├── assets/
-│   └───ascii/              # Title, Labels, Art
+│   └── ascii/              # Title, labels, art
 │
 ├── data/
-│   └── logbook.json        # Does not exist until app is initialized
+│   └── logbook.json        # Created on first save
 └── base_code/              # Earlier assignment/reference implementation files
 ```
 
@@ -163,18 +179,21 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 
 - **`main.py`** creates the Textual application and its `Actions` address-book
   instance, then opens the welcome screen.
-- **`app/constants.py`** holds all of the constant variables used
-  throughout the app, such as ROOT path, DataTable padding
-  and margin, etc.
-- **`app/logic.py`** loads and saves the JSON list, adds and edits records,
-  validates new contact fields, checks edit indexes, and enforces the 100-entry
-  capacity before showing the add form.
-- **`app/screens.py`** builds the UI: the welcome screen, data table, action
-  menu, and add/edit forms. It refreshes the table and edit selector after
-  contact changes.
+- **`app/constants.py`** holds the constant values used throughout the app: the
+  root and data paths, the minimum terminal size, DataTable padding and column
+  weights, the table labels, and the search field options.
+- **`app/logic.py`** (the `Actions` class) loads and saves the JSON list; adds,
+  edits, and deletes records; searches by field; validates names, addresses, and
+  contact numbers for both add and edit; checks edit indexes; and enforces the
+  100-entry capacity before showing the add form.
+- **`app/screens.py`** builds the UI: the welcome screen (`MenuScreen`), and the
+  table screen (`TableScreen`) with its actions panel (search bar and buttons)
+  and add, edit, and delete forms. It refreshes the table and the index
+  dropdowns after every change and filters the table as the search box changes.
 - **`style.tcss`** controls the terminal layout, colors, buttons, table, and
   minimum-window warning.
-- **`ascii/`** holds decorative title and action text loaded by the screens.
+- **`assets/ascii/`** holds decorative title and action text loaded by the
+  screens.
 - **`data/logbook.json`** is the active data file used by the app.
 - **`base_code/`** contains earlier/reference code and a validation script; it
   is separate from the current `main.py` application.
@@ -188,8 +207,18 @@ Contact numbers are stored as strings so leading zeroes are preserved.
 - The included `base_code/test_validation.py` refers to an older
   `temp_project` module and legacy function names. It is not a test suite for
   the current Textual application.
-- Search and deletion, validation of edited field values, and tests for the
-  current app are remaining areas to complete against the original assignment.
+
+### Remaining work
+
+- Show a "no matching entry" notification when a search returns no results.
+- Strip leading and trailing whitespace before saving contacts.
+- Correct the address error message, which lists only letters, spaces,
+  apostrophes, and hyphens even though digits, commas, periods, and `#` are
+  also allowed.
+- Re-apply the active search filter after an add, edit, or delete.
+- Use the `MAX_CONTACTS` constant in `logic.py` in `list_validate()` instead of
+  the hard-coded `100`.
+- Add tests for the current Textual app.
 
 ## Original assignment
 
@@ -205,5 +234,5 @@ data and response validation, and the following actions:
    matches or reporting that no match exists.
 6. Exit the program.
 
-The feature table above describes which parts of that brief are currently
-implemented in the project.
+The feature table above describes how each part of that brief is implemented in
+the project.
