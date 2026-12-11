@@ -2,8 +2,6 @@ import json
 from pathlib import Path
 
 MAX_CONTACTS = 100
-
-
 # Logic for Address Book, (adding, deleting, editing, searching)
 class Actions:
     items: list[dict]
@@ -132,6 +130,6 @@ class Actions:
         return self.user_validate(fname, lname, address, contactno)
 
     def list_validate(self):
-        if len(self.items) >= 100:
+        if len(self.items) >= MAX_CONTACTS:
             return False, "List is at Maximum Capacity (100 Users)"
         return True, ""
