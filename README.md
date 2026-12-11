@@ -151,7 +151,7 @@ Notifications report validation errors and successful changes.
 | Edit a contact          | Implemented. The entry number is chosen from a dropdown (so an invalid number can't be entered), the form is pre-filled, and all four fields are validated with the same rules as Add before saving.                           |
 | Delete a contact        | Implemented. The entry number is chosen from a dropdown. The record is removed, later entries move forward, and the change is saved. There is no confirmation prompt.                                                          |
 | View contacts           | Implemented through the table screen, opened using **Open Table**.                                                                                                                                                             |
-| Search contacts         | Mostly implemented. Search by first name, last name, address, or contact number; the table filters live as you type. **Missing:** when nothing matches, the table is empty but no "entry doesn't exist" notification is shown. |
+| Search contacts         | Implemented. Search by first name, last name, address, or contact number; the table filters live as you type. |
 | Exit                    | Implemented through the welcome screen's **Quit** button or the global **q** key binding.                                                                                                                                      |
 | Maximum of 100 contacts | The **Add User** button is blocked, with an error notification, once the contact list has 100 records.                                                                                                                         |
 
