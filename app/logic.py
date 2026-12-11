@@ -47,7 +47,7 @@ class Actions:
     def search_contacts(self, field, query):
         results = []
         query = query.strip().lower()
-        for index, person in enumerate(self.items, start=1):
+        for index, person in enumerate(self.items):
             if query in person[field]:
                 results.append((index, person))
         return results
@@ -84,6 +84,16 @@ class Actions:
 
     def contact_validate(self, num: str, label: str, length: int) -> tuple[bool, str]:
         num = num.replace("-", "").replace(" ", "").strip()
+
+        for pos, dig in enumerate(num):
+            if pos in [0, 1]:
+                if pos == 0:
+                    if int(dig) != 0:
+                        return False, f"{label} must start with '09' "
+                if pos == 1:
+                    if int(dig) != 9:
+                        return False, f"{label} must start with '09' "
+
         if not num:
             return False, f"{label} cannot be empty"
         elif not num.isdigit():
