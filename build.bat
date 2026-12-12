@@ -1,8 +1,8 @@
 @echo off
 
-echo Building Address Book...
+echo Building TermiNotes...
 
-py -m PyInstaller --clean --noconfirm AddressBook.spec
+py -m PyInstaller --clean --noconfirm TermiNotes.spec
 
 if %ERRORLEVEL% NEQ 0 (
     echo Build failed!
@@ -12,7 +12,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo Build completed!
-echo Output: dist\AddressBook
+echo Output: dist\TermiNotes
 
 pause
 

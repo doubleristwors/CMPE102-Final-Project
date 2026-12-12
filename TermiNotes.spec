@@ -21,7 +21,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='AddressBook',
+    name='TermiNotes',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
