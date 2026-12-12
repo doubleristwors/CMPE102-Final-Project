@@ -128,7 +128,9 @@ class MenuScreen(BaseScreen):
         yield art_widget("title")
         with Center():
             # Ascii art
-            yield art_widget("art", "ansi_green")
+            with Horizontal(classes="logo"):
+                yield art_widget("logo1", "ansi_yellow")
+                yield art_widget("logo2", "ansi_blue")
         # Main Menu
         with Container(classes="buttons"):
             yield button_label(1, "Open Table", "table_screen")
