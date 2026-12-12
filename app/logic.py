@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 
 MAX_CONTACTS = 100
+
+
 # Logic for Address Book, (adding, deleting, editing, searching)
 class Actions:
     items: list[dict]
@@ -83,15 +85,6 @@ class Actions:
     def contact_validate(self, num: str, label: str, length: int) -> tuple[bool, str]:
         num = num.replace("-", "").replace(" ", "").strip()
 
-        for pos, dig in enumerate(num):
-            if pos in [0, 1]:
-                if pos == 0:
-                    if int(dig) != 0:
-                        return False, f"{label} must start with '09' "
-                if pos == 1:
-                    if int(dig) != 9:
-                        return False, f"{label} must start with '09' "
-
         if not num:
             return False, f"{label} cannot be empty"
         elif not num.isdigit():
@@ -102,6 +95,14 @@ class Actions:
                 f"{label} must be {length} characters",
             )
         else:
+            for pos, dig in enumerate(num):
+                if pos in [0, 1]:
+                    if pos == 0:
+                        if int(dig) != 0:
+                            return False, f"{label} must start with '09' "
+                    if pos == 1:
+                        if int(dig) != 9:
+                            return False, f"{label} must start with '09' "
             return True, ""
 
     def user_validate(self, fname: str, lname: str, address: str, contactno: str):
