@@ -1,7 +1,8 @@
 # TermiNotes
 
-<img width="487" height="487" alt="TermiNote" src="https://github.com/user-attachments/assets/2137f73d-2eae-458a-9a33-1df8a8cd5f68" />
-
+<p align="center">
+    <img width="487" height="487" alt="TermiNote" src="https://github.com/user-attachments/assets/2137f73d-2eae-458a-9a33-1df8a8cd5f68" />
+</p>
 A Python terminal user interface (TUI) for managing a small address book. This
 project was created for a CMPE 102 final project and follows the original
 assignment requirements: store up to 100 contacts, validate user input, and
