@@ -1,8 +1,8 @@
 @echo off
 
-echo Building TermiNotes...
+echo Building TermiNote...
 
-py -m PyInstaller --clean --noconfirm TermiNotes.spec
+py -m PyInstaller --clean --noconfirm TermiNote.spec
 
 if %ERRORLEVEL% NEQ 0 (
     echo Build failed!
@@ -12,7 +12,7 @@ if %ERRORLEVEL% NEQ 0 (
 
 echo.
 echo Build completed!
-echo Output: dist\TermiNotes
+echo Output: dist\TermiNote
 
 pause
 
