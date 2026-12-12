@@ -1,4 +1,4 @@
-# Address Book
+# TermiNotes
 
 A Python terminal user interface (TUI) for managing a small address book. This
 project was created for a CMPE 102 final project and follows the original
