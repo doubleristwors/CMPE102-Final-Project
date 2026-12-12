@@ -26,10 +26,10 @@ Download the latest prebuilt Windows executable from the [Releases](https://gith
 
 ### Installation
 
-1. Download `AddressBook-Windows-x64.zip` from the latest release.
+1. Download `TermiNotes-Windows-x64.zip` from the latest release.
 2. Extract the ZIP archive.
-3. Open the extracted `AddressBook` folder.
-4. Run `AddressBook.exe`.
+3. Open the extracted `TermiNotes` folder.
+4. Run `TermiNotes.exe`.
 
 **Requirements:**
 - Windows 10/11 (64-bit).
