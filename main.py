@@ -20,7 +20,7 @@ class AddressBook(App):
 
     def on_mount(self) -> None:
         self.push_screen(MenuScreen())
-        self.title = "Address Book.py"
+        self.title = "TermiNotes.py"
         self.sub_title = "A CMPE 102 Final Project"
 
 
