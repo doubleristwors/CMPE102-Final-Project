@@ -1,6 +1,6 @@
 # TermiNotes
 
-<img width="842" height="596" alt="TermiNote" src="https://github.com/user-attachments/assets/7a1d9609-b39f-4b53-8a08-baa875815c94" />
+<img width="487" height="487" alt="TermiNote" src="https://github.com/user-attachments/assets/2137f73d-2eae-458a-9a33-1df8a8cd5f68" />
 
 A Python terminal user interface (TUI) for managing a small address book. This
 project was created for a CMPE 102 final project and follows the original
