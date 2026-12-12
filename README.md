@@ -107,8 +107,8 @@ Once the build completes, the packaged application will be available in:
 
 ```text
 dist/
-└── AddressBook/
-    ├── AddressBook.exe
+└── TermiNotes/
+    ├── TermiNotes.exe
     └── _internal/
 ```
 
@@ -228,7 +228,7 @@ CMPE102-Final-Project/
 ├── main.py
 ├── style.tcss
 ├── requirements.txt
-├── AddressBook.spec
+├── TermiNotes.spec
 ├── build.bat
 ├── README.md
 └── .gitignore
